@@ -46,3 +46,12 @@ static inline NSUInteger   NSMethodSignatureGetInvocationSize( NSMethodSignature
 
    return( _self->_invocationSize);
 }
+
+
+// NO message send: a method with pType Void takes no arguments
+static inline MulleObjCMetaABIType   NSMethodSignatureGetMetaABIParameterType( NSMethodSignature *self)
+{
+   struct { @defs( NSMethodSignature); } *_self = (void *) self;
+
+   return( (MulleObjCMetaABIType) _mulle_objc_method_bits_get_metaabi_ptype( _self->_bits));
+}

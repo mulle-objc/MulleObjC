@@ -518,7 +518,9 @@ void   MulleObjectSetAutolockingEnabled( Class self, BOOL flag)
 
 - (instancetype) initNoLock
 {
+#if MULLE_OBJC_TAO_OBJECT_HEADER
    struct _mulle_objc_objectheader   *header;
+#endif
 
    self = [super init];
 
@@ -529,8 +531,10 @@ void   MulleObjectSetAutolockingEnabled( Class self, BOOL flag)
    //
    if( self)
    {
+#if MULLE_OBJC_TAO_OBJECT_HEADER
       header = _mulle_objc_object_get_objectheader( self);
       _mulle_objc_objectheader_set_thread_id( header, mulle_thread_id());
+#endif
    }
 
    return( self);

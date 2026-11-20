@@ -791,7 +791,9 @@ static NSInvocation   *popStandardInvocation( void)
    header = _mulle_objc_object_get_objectheader( invocation);
    _mulle_atomic_pointer_write_nonatomic( &header->_retaincount_1, 0);
 
+#if MULLE_OBJC_TAO_OBJECT_HEADER
    _mulle_objc_objectheader_set_thread_id( header, mulle_thread_id());
+#endif
    return( invocation);
 }
 
@@ -1072,7 +1074,9 @@ NSInvocation  *NSInvocationCreateWithMetaABIFrameAndLength( NSMethodSignature *s
 
    NSInvocationSetTarget( invocation, target);
    NSInvocationSetSelector( invocation, sel);
-   NSInvocationSetArgumentAtIndex( invocation, &object, 2);
+   // a selector without arguments has no slot for "object", so ignore it
+   if( NSMethodSignatureGetMetaABIParameterType( signature) != MulleObjCMetaABITypeVoid)
+      NSInvocationSetArgumentAtIndex( invocation, &object, 2);
 
    return( invocation);
 }

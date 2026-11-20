@@ -1,0 +1,10 @@
+foo stored:     YES
+bar stored:     YES
+foo != bar:     YES
+willChange:     2
+responds foo:   YES
+responds setFoo:YES
+baz fresh nil:  YES
+baz stored:     YES
+quux fresh nil: YES
+quux stored:    YES

@@ -2,6 +2,8 @@
 
 <!-- Keywords: root-class, threading, autorelease, pool, mixin, dynamic-object, auto-locking, invocation, tao, synchronization -->
 
+Runtime contract: root classes, TAO, pools, mixin, dynamic objects.
+
 Use this bundle when writing Objective-C code against the MulleObjC library.
 This covers the local API families that a contributor will encounter:
 NSObject/NSProxy subclassing, threading and synchronization, autorelease pool

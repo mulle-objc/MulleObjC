@@ -88,6 +88,21 @@
 //
 + (BOOL) isFullyDynamic;
 
+
+//
+// Key-based access to the same storage that the generated accessors use.
+// The key is a string (typed id, as this class may not know NSString).
+// A stored value and a value set through a generated accessor for the same
+// property address the same slot, so key normalisation agrees with the
+// accessors. Ownership follows the accessors: the value is retained and the
+// previous value autoreleased. Setting nil stores NULL, just like the
+// accessors do. Use -mulleRemoveValueForKey: to remove an entry entirely.
+//
+- (id) mulleValueForKey:(id) key;
+- (void) mulleSetValue:(id) value
+                forKey:(id) key;
+- (void) mulleRemoveValueForKey:(id) key;
+
 @end
 
 #define MULLE_DYNAMIC_OBJECT_FORWARD_SUPERID   ((mulle_objc_superid_t) 0x4d6bf14f)  // 'MulleDynamicObject;forward:'
@@ -174,7 +189,6 @@ void   *_MulleDynamicObjectForward( id self, SEL _cmd, void *args, int *fail)
       return( mulle_objc_implementation_invoke( imp, self, sel, args));
    }
 
-#ifdef HAVE_FULLY_DYNAMIC_MULLE_DYNAMIC_OBJECT
    if( [(Class) infra isFullyDynamic])
    {
       // we can not create a property dynamically though, because it's not clear where
@@ -186,7 +200,6 @@ void   *_MulleDynamicObjectForward( id self, SEL _cmd, void *args, int *fail)
          return( mulle_objc_implementation_invoke( imp, self, sel, args));
       }
    }
-#endif
    *fail = 1;
    return( NULL);
 }

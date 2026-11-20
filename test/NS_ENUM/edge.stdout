@@ -1,0 +1,18 @@
+known: ColorGreen
+unknown: 0x63
+zero: ColorRed
+parse numeric: 259
+parse known: 2
+parse unknown: 0
+parse null: 0
+strict known: 1 2
+opt known: FlagsA|FlagsC
+opt leftover: FlagsA|FlagsB|FlagsC|0x6a
+opt zero: 0
+opt parse numeric: 255
+opt parse combo: 17
+opt parse unknown: 0
+opt parse null: 0
+opt strict combo: 1 5
+enum prefix: 5
+options prefix: 5

@@ -1,6 +1,6 @@
 # Quirks
 
-<!-- Keywords: objc, pitfalls, tao, thread-safe, lock, autorelease, singleton, class-cluster, forward, dealloc, finalize -->
+<!-- Keywords: objc, pitfalls, tao, thread-safe, lock, autorelease, singleton, class-cluster, forward, dealloc, finalize, variadic, vararg -->
 
 ## NSObject lifecycle
 
@@ -48,6 +48,10 @@
 - Singletons are expected to be created via `+sharedInstance`, not `+alloc`.
   Using `+alloc` gives you a different instance (from
   `src/protocol/MulleObjCSingleton.h`).
+- The mixin is inherited: adopt `MulleObjCSingleton` **once** in a class
+  hierarchy. A subclass must not declare it again — a second adoption is an
+  assertion failure, because a second copy of the mixin's `-finalize` would make
+  teardown recurse forever. A subclass is its own singleton automatically.
 - You cannot run `-mullePerformFinalize` on a singleton.
 - If your singleton subclass overrides `+initialize` and also conforms to
   `MulleObjCClassCluster`, you MUST call `[super initialize]` or
@@ -113,6 +117,20 @@
 - Use `mulle-objc-uniqueid` with `'<yourclassname>;forward:'` to create the
   superid, and register the `_mulle_objc_super` in the universe via a dummy
   `registerForwardSuper` method.
+
+## Variadic method definitions
+
+- In a variadic Objective-C method, use `mulle_vararg_list` and
+  `mulle_vararg_start` / `mulle_vararg_next_object` / `mulle_vararg_end`
+  instead of `va_list` and `va_start` / `va_arg` / `va_end`. The `va_list`
+  form is not portable across runtimes and can warn or misread object
+  arguments under mulle-objc.
+- When forwarding a variadic call, name the `va_list` variant `varargList:`
+  and the `mulle_vararg_list` variant `arguments:`. Keep both methods so
+  callers remain portable.
+- `mulle-vararg` is the authoritative interface; the wiki pages
+  `Dealing-with-...-(variable-arguments)` and `Dealing-with-va_list-arguments`
+  show the conversion.
 
 ## NSInvocation
 

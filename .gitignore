@@ -118,3 +118,4 @@ REVIEW.md
 *.workspace
 *.*-workspace
 *.future
+core.*

@@ -1,0 +1,23 @@
+class:      YES
+class NS:   YES
+class diffs: YES
+super Base: YES
+super Der:  YES
+super NS:   YES
+der<-base:  YES
+der<-ns:    YES
+der<-der:   YES
+base<-der:  NO
+ns<-der:    NO
+member:     NO
+iresp own:  YES
+iresp inh:  YES
+iresp no:   NO
+iresp base: NO
+iresp null: NO
+imeth own:  YES
+imeth inh:  YES
+imeth no:   NO
+isig own:   YES
+isig no:    YES
+isig null:  YES

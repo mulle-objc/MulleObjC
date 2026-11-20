@@ -87,7 +87,8 @@ struct _mulle_objc_universeconfiguration_foundation
 
 struct _mulle_objc_universeconfiguration_callbacks
 {
-   void  (*setup)( struct _mulle_objc_universeconfiguration *config,
+   struct _mulle_objc_universefoundationinfo *
+         (*setup)( struct _mulle_objc_universeconfiguration *config,
                    struct _mulle_objc_universe *universe);
    void  (*postcreate)( struct _mulle_objc_universe *universe);
    void  (*teardown)( struct _mulle_objc_universe *universe);

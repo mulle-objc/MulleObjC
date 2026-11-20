@@ -1,0 +1,6 @@
+copy same:   YES
+immutableCopy same: YES
+retain self: YES
+autorelease self: YES
+never release: YES
+still alive: YES

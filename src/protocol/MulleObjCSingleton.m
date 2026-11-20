@@ -74,9 +74,11 @@ void   MulleObjCSingletonMarkClassAsSingleton( Class self)
 {
    struct _mulle_objc_classpair   *pair;
 
-   // has is shallow, conforms is deep
+   // conforms is deep, so a subclass of an adopting class is a singleton too.
+   // This is what makes a single adoption in the hierarchy sufficient, see
+   // MulleObjCSingletonCreate for why a second adoption is not allowed.
    pair = _mulle_objc_infraclass_get_classpair( self);
-   if( _mulle_objc_classpair_has_protocolid( pair, @protocol( MulleObjCSingleton)))
+   if( _mulle_objc_classpair_conformsto_protocolid( pair, @protocol( MulleObjCSingleton)))
       _mulle_objc_infraclass_set_state_bit( self, MULLE_OBJC_INFRA_IS_SINGLETON);
 #if DEBUG
    else
@@ -187,6 +189,43 @@ static id   MulleObjCSingletonNew( Class self)
 
 
 //
+// The mixin belongs to the class hierarchy and is inherited, so only one class
+// in the chain may adopt it. A second adoption would put a second copy of the
+// mixin's -finalize into the chain, and its [super finalize] would come back to
+// the mixin forever. Count adoptions in the chain and fail hard before a
+// singleton is created.
+//
+// This is a configuration error, not a recoverable condition, so it is reported
+// through the internal inconsistency handler rather than assert(): that way it
+// fires identically in Debug, Release and coverage builds (no NDEBUG blackout).
+//
+static void   MulleObjCSingletonCheckAdoptedOnce( Class self)
+{
+   struct _mulle_objc_infraclass   *cls;
+   struct _mulle_objc_infraclass   *adopter;
+   struct _mulle_objc_universe     *universe;
+
+   adopter = NULL;
+   for( cls = (struct _mulle_objc_infraclass *) self;
+        cls;
+        cls = _mulle_objc_infraclass_get_superclass( cls))
+   {
+      if( ! _mulle_objc_classpair_has_protocolid( _mulle_objc_infraclass_get_classpair( cls),
+                                                  @protocol( MulleObjCSingleton)))
+         continue;
+
+      if( adopter)
+      {
+         universe = _mulle_objc_infraclass_get_universe( self);
+         __mulle_objc_universe_raise_internalinconsistency( universe,
+            "MulleObjCSingleton adopted more than once in the class hierarchy");
+      }
+      adopter = cls;
+   }
+}
+
+
+//
 // for the receiver the return value is considered autoreleased, he doesn't
 // have to retain it, if he doesn't want to keep it
 //
@@ -205,16 +244,17 @@ id   MulleObjCSingletonCreate( Class self)
    if( _mulle_objc_universe_is_deinitializing( universe))
       return( nil);
 
+   MulleObjCSingletonCheckAdoptedOnce( self);
    assert( ! _mulle_objc_infraclass_get_state_bit( self, MULLE_OBJC_INFRA_IS_CLASSCLUSTER));
 
    if( ClassStatic._useEphemeralSingleton > 0)
    {
-singleton = mulle_concurrent_hashtable_lookup( &ClassStatic._ephemeralSingletonInstances,
+      singleton = mulle_concurrent_hashtable_lookup( &ClassStatic._ephemeralSingletonInstances,
                                                       (uintptr_t) self);
       if( singleton)
          return( [[singleton retain] autorelease]); // place into current thread autorelease pool
 
-singleton = [MulleObjCSingletonNew( self) autorelease];
+      singleton = [MulleObjCSingletonNew( self) autorelease];
       if( mulle_concurrent_hashtable_register( &ClassStatic._ephemeralSingletonInstances,
                                                 (uintptr_t) self,
                                                 singleton,
@@ -277,9 +317,9 @@ singleton = [MulleObjCSingletonNew( self) autorelease];
 
 
 //
-// a subclass can be installed and, when it's sharedInstance message is called
-// it will override the superclass (and be stored in the superclass) provided
-// that the subclass does not declare the protocol MulleObjCSingleton again
+// a subclass inherits the mixin and must not declare the protocol
+// MulleObjCSingleton again. When its sharedInstance message is called, self is
+// the subclass, so the singleton is created and stored for the subclass.
 //
 + (instancetype) sharedInstance
 {

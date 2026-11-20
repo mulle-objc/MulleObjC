@@ -2,6 +2,8 @@
 
 <!-- Keywords: verify, test, tao, no-leak, singleton, class-cluster, dynamic-object -->
 
+Verify no-leak, TAO, singleton, class-cluster, thread, and pool state.
+
 No library-specific debugging facilities beyond what is documented in
 the debugger bundle (`asset/howto/debugger/mulle-obj-c/index.md`). Use
 the standard `mulle-sde test` workflow.

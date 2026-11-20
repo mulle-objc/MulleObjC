@@ -2,6 +2,8 @@
 
 <!-- Keywords: debug, tao, breakpoint, dump, autorelease-pool, thread, gdb -->
 
+Pool dump, TAO failure, or retain/release doubt? Use the local hooks.
+
 ## Debugging facilities
 
 ### Autorelease pool dump
@@ -33,14 +35,15 @@ Override to capture wrong-thread access in tests instead of aborting.
 
 ### Singleton ephemeral mode
 
-From `src/protocol/MulleObjCSingleton.h`:
+Set the environment variable `MULLE_OBJC_EPHEMERAL_SINGLETON` (or
+`MULLE_OBJC_TRACE_ZOMBIE`, which the test harness sets). In ephemeral mode the
+singleton instance is kept in a global table instead of the class, so it can be
+released and recreated between test runs; `+sharedInstance` still returns the
+same instance as long as that ephemeral entry is alive.
 
-```c
-MulleObjCSingletonSetEphemeral( YES);
-```
-
-Or set environment variable `MULLE_OBJC_EPHEMERAL_SINGLETON`. In ephemeral
-mode, `+sharedInstance` returns a new instance each time — useful for testing.
+Note: `MulleObjCSingletonSetEphemeral()` is declared in
+`src/protocol/MulleObjCSingleton.h` but is currently not
+implemented; use the environment variable.
 
 ### Debug dump of universe
 

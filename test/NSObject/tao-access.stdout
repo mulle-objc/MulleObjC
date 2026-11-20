@@ -1,0 +1,11 @@
+plain threadsafe:  NO
+plain accessible:  YES
+plain by main:     YES
+plain by nil:      YES
+plain autoreleased:NO
+plain strategy:    0
+after gain:        YES
+after relinquish:  NO
+shared threadsafe: YES
+shared accessible: YES
+shared by main:    YES

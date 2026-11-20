@@ -1,0 +1,6 @@
+empty:      0
+after add1: 1
+after add2: 2
+after rem1: 1
+after rem2: 0
+willChange: YES

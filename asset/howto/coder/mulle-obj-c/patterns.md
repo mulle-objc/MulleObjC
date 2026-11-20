@@ -107,6 +107,11 @@ The `@mixin MulleObjCSingleton` provides `+sharedInstance`. Do not call `+alloc`
 directly on singleton classes — use `+sharedInstance`. The `MulleObjCSingletonCreate()`
 C helper is available for subclasses that bypass `+sharedInstance`.
 
+The mixin is inherited: adopt it once per hierarchy. A subclass gets its own
+singleton from `[Subclass sharedInstance]` (because `self` is the subclass) and
+must **not** declare `< MulleObjCSingleton>` again — a second adoption is an
+assertion failure.
+
 ## Class cluster — @mixin
 
 From `test/MulleObjCClassCluster/cluster.m`:

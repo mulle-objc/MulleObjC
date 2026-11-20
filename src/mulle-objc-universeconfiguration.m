@@ -537,7 +537,7 @@ const struct _mulle_objc_universeconfiguration   *
          }
       },
       {
-         .setup      = (void (*)()) _mulle_objc_universeconfiguration_configure_universe,
+         .setup      = _mulle_objc_universeconfiguration_configure_universe,
          .postcreate = mulle_objc_postcreate_universe,
          .teardown   = mulle_objc_teardown_universe
       }

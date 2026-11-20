@@ -45,7 +45,7 @@ if( LINK_PHASE)
 endif()
 
 
-if( CREATE_OBJC_DEPS_INC)
+if( CREATE_OBJC_DEPS_INC AND MULLE_REFLECT)
    include( StringCase)
 
    if( NOT LIBRARY_IDENTIFIER)

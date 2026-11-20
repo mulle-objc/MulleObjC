@@ -1,6 +1,13 @@
 ### 0.30.2
 
 
+* fix Release (non-TAO) builds aborting in `-[MulleObject initNoLock]` and `popStandardInvocation`: guard the TAO-only object header setter with `MULLE_OBJC_TAO_OBJECT_HEADER`
+* add `test/MulleObject/70-lockless` covering `+locklessObject` / `-initNoLock`
+* add `test/MulleProxy` covering proxy creation, forwarding, locking and introspection (MulleProxy.m 0% -> ~74%)
+* add `test/NSRange/range` covering the NSRange helper API (NSRange.c 0% -> ~86%)
+* report a double `MulleObjCSingleton` adoption through the internal inconsistency handler instead of an `assert`, so it fires in Debug, Release and coverage builds alike
+
+
 
 
 

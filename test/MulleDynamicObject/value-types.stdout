@@ -1,0 +1,9 @@
+range init: YES
+range set: 18 48
+range overwrite: 1 2
+ptr init: YES
+ptr set: YES
+str init: YES
+str set: hello
+str replace: world
+str cleared: YES

@@ -12,11 +12,15 @@
 @end
 
 
+// a subclass inherits the mixin, declares it not again, and gets its own
+// singleton (self is the subclass)
 @interface Bar : Foo
 @end
 
 
-@interface Foobar : Foo < MulleObjCSingleton>
+// a second, independent singleton class (a second adoption in a hierarchy is
+// an assertion failure, so this is not a subclass of Foo)
+@interface Foobar : NSObject < MulleObjCSingleton>
 @end
 
 
@@ -38,27 +42,12 @@ static void print_bool( BOOL flag)
 }
 
 
-static void   count_exception( void *format, va_list args)
-{
-   printf( "exception caught\n");
-   exit( 0);
-}
-
-
-static void *pass_thru( char *s)
-{
-   return(  s);  // hack
-}
-
-
 int  main( void)
 {
    Foo                                        *foo;
    Bar                                        *bar;
    Foobar                                     *foobar;
-   struct _mulle_objc_exceptionhandlertable   *exceptions;
    struct _mulle_objc_universe                *universe;
-   struct _mulle_objc_universefoundationinfo  *info;
 
    foo    = [Foo sharedInstance];    // this alloc makes the placeholder
    foobar = [Foobar sharedInstance]; // this alloc makes the placeholder
@@ -67,16 +56,15 @@ int  main( void)
    print_bool( [foo isKindOfClass:[Foo class]]);
    print_bool( foo != foobar);
 
-   universe   = _mulle_objc_object_get_universe( foo);
-   exceptions = mulle_objc_universe_get_foundationexceptionhandlertable( universe);
-   exceptions->internal_inconsistency = (void *) count_exception;
+   universe = _mulle_objc_object_get_universe( foo);
 
-   info = _mulle_objc_universe_get_universefoundationinfo( universe);
-   info->string.objectfromchars = pass_thru;
-
-   bar = [Bar sharedInstance];      // this is wrong
+   bar = [Bar sharedInstance];      // a subclass inherits the mixin
+   print_bool( [bar isKindOfClass:[Bar class]]);
+   print_bool( bar != (Bar *) foo);
+   print_bool( MulleObjCInstanceIsSingleton( (id) bar));
+   print_bool( [Bar sharedInstance] == bar);   // and it stays the same one
 
    mulle_objc_universe_dotdump_to_directory( universe, ".");
 
-   return( 1);
+   return( 0);
 }

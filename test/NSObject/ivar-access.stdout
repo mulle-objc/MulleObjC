@@ -1,0 +1,12 @@
+set int: 1
+get int: 1
+value: 1848
+range: 18 48
+same null: YES
+dup: hello
+is dup: YES
+replace: world
+cleared: YES
+atomic: atom
+atomic replace: more
+atomic cleared: YES

@@ -1,0 +1,7 @@
+name:       hello
+willChange: 1
+copied set: YES
+copied dup: YES
+willChange: 2
+range:      18 48
+willChange: 3

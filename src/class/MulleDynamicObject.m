@@ -47,6 +47,19 @@
 
 #define HAVE_FULLY_DYNAMIC_MULLE_DYNAMIC_OBJECT
 
+#ifdef HAVE_FULLY_DYNAMIC_MULLE_DYNAMIC_OBJECT
+// defined further down, needed when an accessor descriptor has to be
+// synthesized for a property whose accessor selector was not emitted
+static struct _mulle_objc_descriptor  *
+   create_getter_from_setter( struct _mulle_objc_descriptor *setter,
+                              struct _mulle_objc_universe *universe,
+                              unsigned int bits);
+static struct _mulle_objc_descriptor  *
+   create_setter_from_getter( struct _mulle_objc_descriptor *getter,
+                              struct _mulle_objc_universe *universe,
+                              unsigned int bits);
+#endif
+
 // NEW MASTERPLAN:
 //    *   generate actual properties dynamically and put them into the runtime
 //        for dynamic access. Also create methods, the implementations should
@@ -553,6 +566,51 @@ static inline void   *MulleObjectGetKeyForSelector( MulleDynamicObject *self,
 
 
 //
+// Same key resolution as MulleObjectGetKeyForSelector, but tolerates
+// selectors that are not backed by a declared property. Such "runtime"
+// selectors are their own key. Declared properties still normalise to their
+// getter selector, so key-based access agrees with the generated accessors
+// (including properties with a renamed getter).
+//
+static inline void   *MulleObjectGetKeyForRuntimeSelector( MulleDynamicObject *self,
+                                                           mulle_objc_methodid_t _cmd)
+{
+   void                            *key;
+   struct _mulle_objc_property     *property;
+   struct _mulle_objc_class        *cls;
+   struct _mulle_objc_infraclass   *infra;
+
+   key = _mulle_concurrent_hashmap_lookup( &ClassStatic._getter_lookup, (uintptr_t) _cmd);
+   if( key && key != (void *) (uintptr_t) MULLE_OBJC_INVALID_METHODID)
+      return( key);
+
+   cls      = _mulle_objc_object_get_non_tps_isa( self);
+   infra    = _mulle_objc_class_as_infraclass( cls);
+   property = _MulleObjCClassPointerSearchDynamicProperty( &infra, _cmd);
+   if( ! property)
+      return( (void *) (uintptr_t) _cmd);
+
+   return( (void *) (uintptr_t) _mulle_objc_property_get_getter( property));
+}
+
+
+static inline void   *MulleObjectGetKeyForString( MulleDynamicObject *self, id key)
+{
+   mulle_objc_methodid_t   sel;
+
+   if( ! key)
+      return( NULL);
+
+   sel = (mulle_objc_methodid_t) (uintptr_t)
+            MulleObjCCreateSelectorUTF8String( [key UTF8String]);
+   if( sel == MULLE_OBJC_NO_METHODID)
+      return( NULL);
+
+   return( MulleObjectGetKeyForRuntimeSelector( self, sel));
+}
+
+
+//
 // GET ACCESSORS (need willReadRelationship code for object)
 //
 MULLE_C_NONNULL_FIRST
@@ -805,6 +863,50 @@ void   _MulleDynamicObjectNumberSetter( MulleDynamicObject *self,
    allocator = MulleObjCInstanceGetAllocator( self);
    old       = _mulle__pointermap_update( &self->__ivars, key, value, allocator);
    [old autorelease];
+}
+
+
+- (id) mulleValueForKey:(id) key
+{
+   void   *mapKey;
+
+   mapKey = MulleObjectGetKeyForString( self, key);
+   if( ! mapKey)
+      return( nil);
+
+   return( _mulle__pointermap_get( &self->__ivars, mapKey));
+}
+
+
+- (void) mulleSetValue:(id) value
+                forKey:(id) key
+{
+   struct mulle_allocator   *allocator;
+   void                     *mapKey;
+   id                       old;
+
+   mapKey = MulleObjectGetKeyForString( self, key);
+   if( ! mapKey)
+      return;
+
+   allocator = MulleObjCInstanceGetAllocator( self);
+   value     = [value retain];
+   old       = _mulle__pointermap_update( &self->__ivars, mapKey, value, allocator);
+   [old autorelease];
+}
+
+
+- (void) mulleRemoveValueForKey:(id) key
+{
+   void   *mapKey;
+
+   mapKey = MulleObjectGetKeyForString( self, key);
+   if( ! mapKey)
+      return;
+
+   _mulle__pointermap_remove( &self->__ivars,
+                              mapKey,
+                              MulleObjCInstanceGetAllocator( self));
 }
 
 
@@ -1209,8 +1311,9 @@ static struct _mulle_objc_method *
    memset( accessors, 0, sizeof( accessors));
    universe = _mulle_objc_infraclass_get_universe( infra);
    cls      = _mulle_objc_infraclass_as_class( infra);
-   i        = 0;
 
+   // First pass: collect existing descriptors. Do NOT count yet, as a
+   // missing accessor may be synthesized in the second pass below.
    for( accessorType = mulle_objc_property_accessor_getter;
         accessorType <= mulle_objc_property_accessor_remover;
         accessorType++)
@@ -1236,9 +1339,69 @@ static struct _mulle_objc_method *
          continue;
       }
 
-      desc = _mulle_objc_universe_lookup_descriptor( universe, sel);
-      accessors[ accessorType] = desc;
-      ++i;
+      accessors[ accessorType] = _mulle_objc_universe_lookup_descriptor( universe, sel);
+   }
+
+#ifdef HAVE_FULLY_DYNAMIC_MULLE_DYNAMIC_OBJECT
+   // A property with a custom accessor name (e.g. getter=renamed) may have a
+   // selector for which the compiler emitted no descriptor. Derive one from
+   // the counterpart accessor's signature so the accessor can be generated.
+   for( accessorType = mulle_objc_property_accessor_getter;
+        accessorType <= mulle_objc_property_accessor_remover;
+        accessorType++)
+   {
+      if( accessors[ accessorType])
+         continue;
+
+      switch( accessorType)
+      {
+      case mulle_objc_property_accessor_getter  : sel = _mulle_objc_property_get_getter( property); break;
+      case mulle_objc_property_accessor_setter  : sel = _mulle_objc_property_get_setter( property); break;
+      case mulle_objc_property_accessor_adder   : sel = _mulle_objc_property_get_adder( property); break;
+      case mulle_objc_property_accessor_remover : sel = _mulle_objc_property_get_remover( property); break;
+      }
+      if( ! sel)
+         continue;
+
+      switch( accessorType)
+      {
+      case mulle_objc_property_accessor_getter :
+         desc = accessors[ mulle_objc_property_accessor_setter];
+         if( desc)
+            accessors[ accessorType] = create_getter_from_setter( desc, universe,
+                                        _mulle_objc_property_get_bits( property));
+         break;
+      case mulle_objc_property_accessor_setter :
+         desc = accessors[ mulle_objc_property_accessor_getter];
+         if( desc)
+            accessors[ accessorType] = create_setter_from_getter( desc, universe,
+                                        _mulle_objc_property_get_bits( property));
+         break;
+      default :
+         break;
+      }
+
+      // create_*_from_* derives the accessor name from the counterpart,
+      // which is wrong for a renamed accessor. Retarget it to the actual
+      // selector and register it, so it can be found again.
+      desc = accessors[ accessorType];
+      if( desc)
+      {
+         desc->methodid = sel;
+         desc->name     = _mulle_objc_universe_search_hashstring( universe, sel);
+         _mulle_objc_universe_register_descriptor_nofail( universe, desc, cls, NULL);
+      }
+   }
+#endif
+
+   // Second pass: count accessors that have a descriptor now.
+   i = 0;
+   for( accessorType = mulle_objc_property_accessor_getter;
+        accessorType <= mulle_objc_property_accessor_remover;
+        accessorType++)
+   {
+      if( accessors[ accessorType])
+         ++i;
    }
 
    n    = i;
@@ -1418,14 +1581,16 @@ static struct _mulle_objc_descriptor  *
 
 
    len      = strlen( getter->name);
-   // we add  ':' and "set" and 0
-   name     = _mulle_objc_universe_calloc( universe, 1, 3 + len + 1 + 1);
+   // we add  ':' and "mulleSet" (8) and 0, so this covers both "set" and "mulleSet"
+   name     = _mulle_objc_universe_calloc( universe, 1, 8 + len + 1 + 1);
 
    is_mulle = ! strncmp( getter->name, "mulle", 5) && isupper( getter->name[ 5]);
 
    // decide between mulleSet and set, nothing else is possible
+   // for the "mulle" flavour the getter name already carries the "mulle"
+   // prefix, so skip it when composing the setter name
    name = strcpy( name, is_mulle ? "mulleSet" : "set");
-   strcat( name, getter->name);
+   strcat( name, is_mulle ? &getter->name[ 5] : getter->name);
    strcat( name, ":");
    name[ is_mulle ? 8 : 3] = toupper( name[ is_mulle ? 8 : 3]);
 
@@ -1439,10 +1604,10 @@ static struct _mulle_objc_descriptor  *
 
    mulle_buffer_do( buffer)
    {
-      mulle_buffer_sprintf( buffer, "v%d@0:%d%s%.*s%d",
+      mulle_buffer_sprintf( buffer, "v%d@0:%d%.*s%d",
                                     (int) (arg_info.natural_size + sizeof( void *) + sizeof( void *)),
                                     (int) sizeof( void *),
-                                    size,
+                                    (int) size,
                                     getter->signature,
                                     (int) (sizeof( void *) + sizeof( void *)));
       signature  = _mulle_objc_universe_strdup( universe, mulle_buffer_get_string( buffer));
