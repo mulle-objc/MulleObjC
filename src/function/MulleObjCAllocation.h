@@ -36,7 +36,7 @@
 #ifndef MulleObjectAllocation_h__
 #define MulleObjectAllocation_h__
 
-#include "mulle-objc.h"
+#import "mulle-objc.h"
 
 #include <stdarg.h>
 

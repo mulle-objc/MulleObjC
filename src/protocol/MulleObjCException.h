@@ -200,16 +200,20 @@ static inline id  _MULLE_OBJC_CLASS_CAST( Class cls, id x)
    return( x);
 }
 
+#pragma mulle_objc_macro_push
 #define MULLE_OBJC_CLASS_CAST( className, x)  \
    (className *) _MULLE_OBJC_CLASS_CAST( [className class], (x))
+#pragma mulle_objc_macro_pop
 
 static inline id  _MULLE_OBJC_CLASS_CAST_OR_NIL( Class cls, id x)
 {
    return( [x isKindOfClass:cls] ? x : nil);
 }
 
+#pragma mulle_objc_macro_push
 #define MULLE_OBJC_CLASS_CAST_OR_NIL( className, x)  \
    (className *) _MULLE_OBJC_CLASS_CAST_OR_NIL( [className class], (x))
+#pragma mulle_objc_macro_pop
 
 
 static inline id  _MULLE_OBJC_CLASS_CAST_NON_NIL( Class cls, id x)
@@ -218,8 +222,10 @@ static inline id  _MULLE_OBJC_CLASS_CAST_NON_NIL( Class cls, id x)
    return( x);
 }
 
+#pragma mulle_objc_macro_push
 #define MULLE_OBJC_CLASS_CAST_NON_NIL( className, x)  \
    (className *) _MULLE_OBJC_CLASS_CAST_NON_NIL( [className class], (x))
+#pragma mulle_objc_macro_pop
 
 
 //
@@ -233,8 +239,10 @@ static inline id  _MULLE_OBJC_PROTOCOL_CAST( PROTOCOL protocolName, id x)
 }
 
 // as receiver may have multiple protocols, just cast to id for now
+#pragma mulle_objc_macro_push
 #define MULLE_OBJC_PROTOCOL_CAST( protocolName, x)  \
    (id) _MULLE_OBJC_PROTOCOL_CAST( @protocol( protocolName), (x))
+#pragma mulle_objc_macro_pop
 
 
 
@@ -244,8 +252,10 @@ static inline id  _MULLE_OBJC_PROTOCOL_CAST_OR_NIL( PROTOCOL protocolName, id x)
 }
 
 // as receiver may have multiple protocols, just cast to id for now
+#pragma mulle_objc_macro_push
 #define MULLE_OBJC_PROTOCOL_CAST_OR_NIL( protocolName, x)  \
    (id) _MULLE_OBJC_PROTOCOL_CAST_OR_NIL( @protocol( protocolName), (x))
+#pragma mulle_objc_macro_pop
 
 
 
@@ -256,8 +266,10 @@ static inline id  _MULLE_OBJC_PROTOCOL_CAST_NON_NIL( PROTOCOL protocolName, id x
 }
 
 // as receiver may have multiple protocols, just cast to id for now
+#pragma mulle_objc_macro_push
 #define MULLE_OBJC_PROTOCOL_CAST_NON_NIL( protocolName, x) \
    (id) _MULLE_OBJC_PROTOCOL_CAST_NON_NIL( @protocol( protocolName), (x))
+#pragma mulle_objc_macro_pop
 
 
 #define MULLE_OBJC_SUBCLASS_REQUIRES_IMPLEMENTATION                  \

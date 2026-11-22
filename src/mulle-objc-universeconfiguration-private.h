@@ -36,7 +36,7 @@
 #ifndef mmulle_objc_universeconfiguration_private__h__
 #define mmulle_objc_universeconfiguration_private__h__
 
-#include "mulle-objc-universefoundationinfo-private.h"
+#import "mulle-objc-universefoundationinfo-private.h"
 
 #include <stddef.h>
 

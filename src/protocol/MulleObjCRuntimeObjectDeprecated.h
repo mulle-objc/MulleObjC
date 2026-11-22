@@ -35,17 +35,21 @@
 // include on demand only (catch old code)
 #ifdef MULLE_OBJC_RUNTIME_OBJECT_DEPRECATED
 
+#pragma mulle_objc_macro_push
 #define MULLE_OBJC_MAKE_CLASSID( classname)       @selector( classname)
 #define MULLE_OBJC_MAKE_CATEGORYID( categoryname) @selector( categoryname)
+#pragma mulle_objc_macro_pop
 
 // These macros are outdated, use the `@dependency` directive now.
 //
+#pragma mulle_objc_macro_push
 #define MULLE_OBJC_CLASS_DEPENDENCY( classname) \
       { MULLE_OBJC_MAKE_CLASSID( classname), MULLE_OBJC_NO_CATEGORYID }
 #define MULLE_OBJC_CATEGORY_DEPENDENCY( classname, categoryname) \
       { MULLE_OBJC_MAKE_CLASSID( classname), MULLE_OBJC_MAKE_CATEGORYID( categoryname) }
 #define MULLE_OBJC_LIBRARY_DEPENDENCY( libname) \
       { MULLE_OBJC_MAKE_CLASSID( MulleObjCDeps), MULLE_OBJC_MAKE_CATEGORYID( libname) }
+#pragma mulle_objc_macro_pop
 
 #define MULLE_OBJC_NO_DEPENDENCY  \
       { MULLE_OBJC_NO_CLASSID, MULLE_OBJC_NO_CATEGORYID }
@@ -74,11 +78,13 @@
 @mixin name < NSObject __VA_OPT__(, __VA_ARGS__) >
 
 
+#pragma mulle_objc_macro_push
 #define PROTOCOLCLASS_END()                                    \
 @end
 
 #define PROTOCOLCLASS_IMPLEMENTATION( name)                    \
 @implementation  name
+#pragma mulle_objc_macro_pop
 
 #else
 

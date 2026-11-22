@@ -36,7 +36,7 @@
 #ifndef MulleObjCAutoreleasePool_h__
 #define MulleObjCAutoreleasePool_h__
 
-#include "mulle-objc-threadfoundationinfo.h"
+#import "mulle-objc-threadfoundationinfo.h"
 
 
 #pragma clang diagnostic push

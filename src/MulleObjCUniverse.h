@@ -35,7 +35,7 @@
 #ifndef MulleObjCUniverse__h__
 #define MulleObjCUniverse__h__
 
-#include "mulle-objc.h"
+#import "mulle-objc.h"
 
 
 MULLE_C_CONST_NONNULL_RETURN

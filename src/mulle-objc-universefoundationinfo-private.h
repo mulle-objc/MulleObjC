@@ -36,7 +36,7 @@
 #ifndef mulle_objc_universefoundationinfo_private__h__
 #define mulle_objc_universefoundationinfo_private__h__
 
-#include "mulle-objc-exceptionhandlertable-private.h"
+#import "mulle-objc-exceptionhandlertable-private.h"
 
 // MEMO: not sure anymore why this is private ?
 

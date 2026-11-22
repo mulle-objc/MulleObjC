@@ -40,7 +40,7 @@
 
 #ifndef NSENUM
 
-#include "include.h"
+#import "include.h"
 
 #include <mulle-objc-runtime/minimal.h>
 

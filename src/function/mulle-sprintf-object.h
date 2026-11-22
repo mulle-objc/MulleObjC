@@ -36,7 +36,7 @@
 #ifndef mulle_sprintf_object_h__
 #define mulle_sprintf_object_h__
 
-#include "include.h"
+#import "include.h"
 
 /**
  * @brief Provides custom sprintf conversion for Objective-C objects

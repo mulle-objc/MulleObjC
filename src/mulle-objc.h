@@ -38,7 +38,7 @@
 // load this before windows.h
 #include <mulle-objc-runtime/mulle-objc-c-types.h>
 
-#include "include.h"
+#import "include.h"
 
 //
 // this file includes the runtime, it suitable for C and ObjC code
@@ -56,12 +56,12 @@
 #include <mulle-objc-runtime/mulle-objc-runtime.h>
 
 
-#include "minimal.h" 
+#import "minimal.h" 
 
 // additional stuff requiring the runtime
-#include "mulle-objc-atomicid.h"
-#include "mulle-objc-classbit.h"
-#include "mulle-objc-threadfoundationinfo.h"
+#import "mulle-objc-atomicid.h"
+#import "mulle-objc-classbit.h"
+#import "mulle-objc-threadfoundationinfo.h"
 
 //
 // useful for asserts.. here for reasons...
@@ -108,13 +108,13 @@ static inline BOOL   MulleObjCObjectIsInstanceOrNil( id obj)
 }
 
 
-#include "MulleObjCAllocation.h"
-#include "MulleObjCAutoreleasePool.h"
-#include "MulleObjCExceptionHandler.h"
-#include "MulleObjCFunctions.h"
-#include "MulleObjCContainerObjectCallback.h"
-#include "MulleObjCPrinting.h"
-#include "MulleObjCUniverse.h"
+#import "MulleObjCAllocation.h"
+#import "MulleObjCAutoreleasePool.h"
+#import "MulleObjCExceptionHandler.h"
+#import "MulleObjCFunctions.h"
+#import "MulleObjCContainerObjectCallback.h"
+#import "MulleObjCPrinting.h"
+#import "MulleObjCUniverse.h"
 
 
 #ifdef __has_include

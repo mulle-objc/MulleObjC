@@ -38,10 +38,10 @@
 
 // requires: UNIVERSE
 
-#include "mulle-objc.h"
+#import "mulle-objc.h"
 
-#include "MulleObjCIntegralType.h"
-#include "NSRange.h"
+#import "MulleObjCIntegralType.h"
+#import "NSRange.h"
 #include <stdarg.h>
 
 

@@ -39,9 +39,9 @@
 #ifndef ns_range__h__
 #define ns_range__h__
 
-#include "include.h"
+#import "include.h"
 
-#include "MulleObjCIntegralType.h"
+#import "MulleObjCIntegralType.h"
 
 #include <assert.h>
 

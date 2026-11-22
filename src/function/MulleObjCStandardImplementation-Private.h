@@ -34,9 +34,9 @@
 #ifndef MulleObjCStandardImplementation_Private_h__
 #define MulleObjCStandardImplementation_Private_h__
 
-#include "MulleObjCStandardImplementation.h"
-#include "MulleObjCAllocation.h"
-#include "MulleObjCProperty.h"
+#import "MulleObjCStandardImplementation.h"
+#import "MulleObjCAllocation.h"
+#import "MulleObjCProperty.h"
 
 #import "NSAutoreleasePool.h"
 #import "mulle-objc-universefoundationinfo-private.h"

@@ -34,7 +34,7 @@
 //
 #import "import.h"
 
-#include "mulle-objc-atomicid.h"
+#import "mulle-objc-atomicid.h"
 
 
 MULLE_OBJC_GLOBAL

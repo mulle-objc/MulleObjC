@@ -40,7 +40,7 @@
 #import "import-private.h"
 
 // other files in this library
-#include "mulle-objc-type.h"
+#import "mulle-objc-type.h"
 #import "MulleObjCIntegralType.h"
 #import "MulleObjCProtocol.h"
 #import "MulleObjCUniverse.h"

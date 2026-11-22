@@ -51,8 +51,8 @@
 #import "NSDebug.h"
 #import "NSThread.h"
 
-#include "mulle-objc-universeconfiguration-private.h"
-#include "mulle-objc-universefoundationinfo-private.h"
+#import "mulle-objc-universeconfiguration-private.h"
+#import "mulle-objc-universefoundationinfo-private.h"
 
 #ifdef __has_include
 # if __has_include( <mulle-objc-list/mulle-objc-list.h>)

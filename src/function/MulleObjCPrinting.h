@@ -36,7 +36,7 @@
 #ifndef MulleObjCPrinting_h__
 #define MulleObjCPrinting_h__
 
-#include "mulle-objc.h"
+#import "mulle-objc.h"
 
 #include <stdarg.h>
 

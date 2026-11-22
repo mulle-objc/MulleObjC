@@ -34,7 +34,7 @@
 #ifndef MulleObjCStandardImplementation_h__
 #define MulleObjCStandardImplementation_h__
 
-#include "mulle-objc.h"
+#import "mulle-objc.h"
 
 
 //

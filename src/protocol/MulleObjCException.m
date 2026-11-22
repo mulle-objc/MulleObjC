@@ -39,9 +39,9 @@
 
 #import "MulleObjCExceptionHandler.h"
 
-#include "mulle-objc-exceptionhandlertable-private.h"
-#include "mulle-objc-universeconfiguration-private.h"
-#include "mulle-objc-universefoundationinfo-private.h"
+#import "mulle-objc-exceptionhandlertable-private.h"
+#import "mulle-objc-universeconfiguration-private.h"
+#import "mulle-objc-universefoundationinfo-private.h"
 #include <stdarg.h>
 
 

@@ -33,6 +33,7 @@ void   wait_for_other_thread( char *name)
 }
 
 
+#pragma mulle_objc_macro_push
 #define test_body( sel)                                                            \
    if( _cmd != @selector( sel))                                                    \
    {                                                                               \
@@ -43,6 +44,7 @@ void   wait_for_other_thread( char *name)
       abort();                                                                     \
    }                                                                               \
    return( @selector( sel));
+#pragma mulle_objc_macro_pop
 
 
 @interface Foo : NSObject
@@ -181,6 +183,7 @@ void   wait_for_other_thread( char *name)
 + (SEL) w5couvq7 { test_body( w5couvq7); } // 06322f0d
 
 
+#pragma mulle_objc_macro_push
 #define test_assert( self, sel)                                                   \
    for( mulle_objc_methodid_t val = [self sel]; val != @selector( sel);)          \
    {                                                                              \
@@ -190,6 +193,7 @@ void   wait_for_other_thread( char *name)
       MulleObjCHTMLDumpUniverse();                                                \
       abort();                                                                    \
    }
+#pragma mulle_objc_macro_pop
 
 
 + (void) run:(id) unused

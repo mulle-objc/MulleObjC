@@ -10,6 +10,7 @@
 @end
 
 
+#pragma mulle_objc_macro_push
 #define testmethod( name)                                                        \
 + (BOOL) name:(id) a                                                             \
 {                                                                                \
@@ -20,6 +21,7 @@
    }                                                                             \
    return( YES);                                                                 \
 }
+#pragma mulle_objc_macro_pop
 
 
 

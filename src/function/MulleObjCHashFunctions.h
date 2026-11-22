@@ -36,9 +36,9 @@
 #ifndef MulleObjCHashFunctions_h__
 #define MulleObjCHashFunctions_h__
 
-#include "include.h"
+#import "include.h"
 
-#include "NSRange.h"
+#import "NSRange.h"
 
 
 

@@ -34,11 +34,11 @@
 //
 #define _GNU_SOURCE
 
-#include "MulleObjCDebug.h"
+#import "MulleObjCDebug.h"
 
-#include "include-private.h"
+#import "include-private.h"
 
-#include "MulleObjCUniverse.h"
+#import "MulleObjCUniverse.h"
 
 #ifdef MULLE_OBJC_DEBUG_SUPPORT
 

@@ -40,7 +40,7 @@
 #ifndef mulle_objc_container_callback_h__
 #define mulle_objc_container_callback_h__
 
-#include "include.h"
+#import "include.h"
 
 
 // GLOSSARY:

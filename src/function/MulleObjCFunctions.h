@@ -36,7 +36,7 @@
 #ifndef MulleObjCFunctions_h__
 #define MulleObjCFunctions_h__
 
-#include "minimal.h"
+#import "minimal.h"
 
 
 

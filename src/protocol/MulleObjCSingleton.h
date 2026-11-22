@@ -35,7 +35,7 @@
 //
 #import "NSObjectProtocol.h"
 
-#include "mulle-objc-classbit.h"
+#import "mulle-objc-classbit.h"
 
 //
 // singletons are expected to be created through "sharedInstance"

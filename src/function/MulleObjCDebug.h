@@ -32,7 +32,7 @@
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
 //
-#include "include.h"
+#import "include.h"
 
 // these need to be in MulleObjC to get the compiled UNIVERSE ID
 

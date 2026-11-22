@@ -39,7 +39,7 @@
 #ifndef NSZone__h__
 #define NSZone__h__
 
-#include "MulleObjCIntegralType.h"
+#import "MulleObjCIntegralType.h"
 
 
 //
