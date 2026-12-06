@@ -30,6 +30,7 @@
          user="mulle-objc";
       },
       {
+         description="⏩ make mulle-clang the default Objective-C compiler";
          domain="github";
          name="mulle-objc-cc";
          repo="mulle-objc-cc";

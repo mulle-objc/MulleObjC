@@ -74,7 +74,7 @@ which supports the metaABI required for the mulle-objc runtime.
 |-----------------------|------------------|---------------
 | [mulle-objc-runtime](https://github.com/mulle-objc/mulle-objc-runtime) | ![Mulle kybernetiK tag](https://img.shields.io/github/tag/mulle-objc/mulle-objc-runtime.svg) [![Build Status](https://github.com/mulle-objc/mulle-objc-runtime/workflows/CI/badge.svg?branch=release)](https://github.com/mulle-objc/mulle-objc-runtime/actions/workflows/mulle-sde-ci.yml) | ⏩ A fast, portable Objective-C runtime written 100% in C
 | [mulle-objc-debug](https://github.com/mulle-objc/mulle-objc-debug) | ![Mulle kybernetiK tag](https://img.shields.io/github/tag/mulle-objc/mulle-objc-debug.svg) [![Build Status](https://github.com/mulle-objc/mulle-objc-debug/workflows/CI/badge.svg?branch=release)](https://github.com/mulle-objc/mulle-objc-debug/actions/workflows/mulle-sde-ci.yml) | 🐞 Debug support for the mulle-objc-runtime
-| [mulle-objc-cc](https://github.com/mulle-cc/mulle-objc-cc) | ![Mulle kybernetiK tag](https://img.shields.io/github/tag/mulle-cc/mulle-objc-cc.svg) [![Build Status](https://github.com/mulle-cc/mulle-objc-cc/workflows/CI/badge.svg?branch=release)](https://github.com/mulle-cc/mulle-objc-cc/actions/workflows/mulle-sde-ci.yml) | 
+| [mulle-objc-cc](https://github.com/mulle-cc/mulle-objc-cc) | ![Mulle kybernetiK tag](https://img.shields.io/github/tag/mulle-cc/mulle-objc-cc.svg) [![Build Status](https://github.com/mulle-cc/mulle-objc-cc/workflows/CI/badge.svg?branch=release)](https://github.com/mulle-cc/mulle-objc-cc/actions/workflows/mulle-sde-ci.yml) | ⏩ make mulle-clang the default Objective-C compiler
 | [mulle-objc-tools](https://github.com/mulle-objc/mulle-objc-tools) | ![Mulle kybernetiK tag](https://img.shields.io/github/tag/mulle-objc/mulle-objc-tools.svg) [![Build Status](https://github.com/mulle-objc/mulle-objc-tools/workflows/CI/badge.svg?branch=release)](https://github.com/mulle-objc/mulle-objc-tools/actions/workflows/mulle-sde-ci.yml) | 📒 Lists mulle-objc runtime information contained in executables.
 
 
@@ -94,7 +94,7 @@ You are done, skip the following "Add" step.
 
 ## Add
 
-Use [mulle-sde](//github.com/mulle-sde) to add MulleObjC to your project.
+Use [mulle-sde](https://mulle-sde.github.io/) to add MulleObjC to your project.
 As long as your sources are using `#import "import-private.h"` and your headers use `#import "import.h"`, there will nothing more to do:
 
 ``` sh
@@ -164,14 +164,14 @@ target_link_libraries( ${PROJECT_NAME} PUBLIC MulleObjC)
 
 ## Install
 
-Use [mulle-sde](//github.com/mulle-sde) to build and install MulleObjC and all dependencies:
+Use [mulle-sde](https://mulle-sde.github.io/) to build and install MulleObjC and all dependencies:
 
 ``` sh
 mulle-sde install --prefix /usr/local \
    https://github.com/mulle-objc/MulleObjC/archive/latest.tar.gz
 ```
 
-### Legacy Installation
+### Manual Installation
 
 
 #### Requirements
@@ -182,7 +182,7 @@ Install all requirements
 |----------------------------------------------|-----------------------
 | [mulle-objc-runtime](https://github.com/mulle-objc/mulle-objc-runtime)             | ⏩ A fast, portable Objective-C runtime written 100% in C
 | [mulle-objc-debug](https://github.com/mulle-objc/mulle-objc-debug)             | 🐞 Debug support for the mulle-objc-runtime
-| [mulle-objc-cc](https://github.com/mulle-cc/mulle-objc-cc)             | 
+| [mulle-objc-cc](https://github.com/mulle-cc/mulle-objc-cc)             | ⏩ make mulle-clang the default Objective-C compiler
 | [mulle-objc-tools](https://github.com/mulle-objc/mulle-objc-tools)             | 📒 Lists mulle-objc runtime information contained in executables.
 
 #### Download & Install

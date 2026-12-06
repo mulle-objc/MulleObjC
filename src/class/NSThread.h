@@ -328,9 +328,11 @@ static inline mulle_thread_id_t  MulleThreadGetCurrentOSThreadId( void)
 
 
 
+// noreturn applies to a declaration, not to a type: attached to this typedef
+// gcc ignores it (and warns -Wattributes), clang silently accepts it.
 typedef void   MulleObjCTAOFailureHandler( void *obj,
                                            mulle_thread_t osThread,
-                                           struct _mulle_objc_descriptor *des) MULLE_C_NO_RETURN;
+                                           struct _mulle_objc_descriptor *des) /* MULLE_C_NO_RETURN */;
 
 // no coming back from this, just print nicely and abort
 #pragma mark - TAO Wrong Thread Failure
