@@ -13,16 +13,16 @@
 #define _mulle_objc__provide_h__
 
 
-#import "mulle-sprintf-object.h"
-#import "minimal.h"
-#import "mulle-objc.h"
-#import "mulle-objc-atomicid.h"
-#import "mulle-objc-classbit.h"
-#import "mulle-objc-enum.h"
-#import "mulle-objc-fastclassid.h"
-#import "mulle-objc-fastmethodid.h"
-#import "mulle-objc-threadfoundationinfo.h"
-#import "mulle-objc-type.h"
+#include "mulle-sprintf-object.h"
+#include "minimal.h"
+#include "mulle-objc.h"
+#include "mulle-objc-atomicid.h"
+#include "mulle-objc-classbit.h"
+#include "mulle-objc-enum.h"
+#include "mulle-objc-fastclassid.h"
+#include "mulle-objc-fastmethodid.h"
+#include "mulle-objc-threadfoundationinfo.h"
+#include "mulle-objc-type.h"
 
 
 #endif

@@ -40,7 +40,7 @@
 #define MulleObjC_version__h__
 
 
-#define MULLE_OBJC_VERSION    ((0UL << 20) | (30 << 8) | 2)
+#define MULLE_OBJC_VERSION    ((0UL << 20) | (31 << 8) | 0)
 
 #endif
 

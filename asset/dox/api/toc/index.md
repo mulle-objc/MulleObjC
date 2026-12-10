@@ -790,6 +790,9 @@ A convenience superclass for "non-value" and "non-container" objects that enable
 **Key Methods:**
 - `+ (BOOL) isFullyDynamic` — Global switch to create method descriptors on-the-fly for unknown selectors (non-thread-safe for performance)
 - `- (void *) forward:(void *) args` — Overrides NSObject's `-forward:` to handle dynamic property access
+- `- (id) mulleValueForKey:(id) key` — Key-based read of the same storage the generated accessors use; the key is a string typed `id`
+- `- (void) mulleSetValue:(id) value forKey:(id) key` — Key-based write; ownership follows the accessors (value retained, previous value autoreleased, nil stores NULL)
+- `- (void) mulleRemoveValueForKey:(id) key` — Remove a keyed entry entirely
 
 **Generic Type Enum:**
 ```c
