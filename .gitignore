@@ -12,6 +12,9 @@ xcuserdata/
 var/
 *.exe
 *.exe.debug
+# wasm32 executables are a launcher plus a .js/.wasm payload
+*.exe.js
+*.exe.wasm
 old/
 tmp/
 tmp.*

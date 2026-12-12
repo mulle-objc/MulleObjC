@@ -61,16 +61,22 @@ MULLE_OBJC_GLOBAL
 id   MulleObjCStandardAutorelease( id self, SEL sel, void *param);
 
 // family 7: -dealloc  (instance method)
+//
+// dealloc, finalize and release are also installed as method implementations
+// (foundation.standardimps, @method_implementation). They must therefore use
+// the runtime's uniform IMP ABI `void *(void *, methodid, void *)`: a plain
+// `void` return is tolerated by permissive C calling conventions, but a
+// strict-ABI target (wasm32) rejects the indirect call.
 MULLE_OBJC_GLOBAL
-void   MulleObjCStandardDealloc( id self, SEL sel);
+void   *MulleObjCStandardDealloc( id self, SEL sel, void *param);
 
 // family 8: -finalize  (instance method)
 MULLE_OBJC_GLOBAL
-void   MulleObjCStandardFinalize( id self, SEL sel);
+void   *MulleObjCStandardFinalize( id self, SEL sel, void *param);
 
 // family 9: -release  (instance method)
 MULLE_OBJC_GLOBAL
-void   MulleObjCStandardRelease( id self, SEL sel);
+void   *MulleObjCStandardRelease( id self, SEL sel, void *param);
 
 // family 10: -retain  (instance method)
 MULLE_OBJC_GLOBAL

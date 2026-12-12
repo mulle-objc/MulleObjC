@@ -102,16 +102,29 @@ NS_ENUM_TABLE( MulleObjCTAOStrategy, 8) =
 }
 
 
-@method_implementation -finalize = MulleObjCStandardFinalize;
+// these are methods, not `@method_implementation`, because mulle-clang's
+// arity check for a `- (void)` method implementation flipped between
+// releases: older mulle-clang demands two arguments, current demands three.
+// A real method sidesteps the check and the compiler emits the IMP itself.
+- (void) finalize
+{
+   MulleObjCStandardFinalize( self, _cmd, NULL);
+}
 
 
-@method_implementation -dealloc = MulleObjCStandardDealloc;
+- (void) dealloc
+{
+   MulleObjCStandardDealloc( self, _cmd, NULL);
+}
 
 
 #pragma mark - lifetime management
 
 
-@method_implementation -release = MulleObjCStandardRelease;
+- (void) release
+{
+   MulleObjCStandardRelease( self, _cmd, NULL);
+}
 
 
 @method_implementation -retain = MulleObjCStandardRetain;
@@ -146,8 +159,9 @@ static id  self_nop( id self, SEL sel, void *param)
 
 
 
-static void  void_nop( id self, SEL sel, void *param)
+static void  *void_nop( id self, SEL sel, void *param)
 {
+   return( NULL);
 }
 
 
