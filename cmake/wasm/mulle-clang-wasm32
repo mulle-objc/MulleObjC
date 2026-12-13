@@ -1,0 +1,250 @@
+#! /usr/bin/env bash
+#
+# mulle-clang-wasm32 -- compiler driver for the wasm32 (Emscripten JS) target
+#
+# mulle-clang knows how to emit the mulle-objc runtime data structures, but it
+# has no wasm32 libc and no linker driver for Emscripten. Emscripten has the
+# opposite problem: its clang is a vanilla clang without the mulle-objc
+# runtime.
+#
+# So: compile with mulle-clang against the Emscripten sysroot, link with emcc
+# (which supplies crt, libc and the JS glue), then replace the emitted .js by
+# a tiny launcher script, so the produced "executable" can be run like any
+# other mulle-test binary.
+#
+# Installed as
+#
+#    ${MULLE_CRAFT_CROSS_COMPILER_ROOT__WASM32}/bin/wasm32-unknown-unknown-mulle-clang
+#
+# which is where mulle-platform looks for a cross compiler. Use
+# cmake/wasm/install-emscripten-tools.sh to create that link.
+#
+# Environment:
+#   EMSCRIPTEN_ROOT  : Emscripten root. Defaults to /opt/emsdk/upstream/emscripten
+#   MULLE_CLANG      : mulle-clang to compile with. Defaults to the one in PATH.
+#                      Set this to test a compiler that is not installed.
+#
+# Note: mulle-make passes -DCMAKE_C_FLAGS on every configure, which overrides
+# CMAKE_C_FLAGS_INIT. Flags required for correctness belong in here, not in
+# the toolchain file.
+
+set -e
+
+EMSCRIPTEN_ROOT="${EMSCRIPTEN_ROOT:-/opt/emsdk/upstream/emscripten}"
+EMSCRIPTEN_SYSROOT="${EMSCRIPTEN_ROOT}/cache/sysroot"
+[ -d "${EMSCRIPTEN_SYSROOT}" ] || EMSCRIPTEN_SYSROOT="${EMSCRIPTEN_ROOT}"
+EMCC="${EMSCRIPTEN_ROOT}/emcc"
+MULLE_CLANG="${MULLE_CLANG:-mulle-clang}"
+
+# directory of this script, so the post-js snippet can be found after symlinking
+driver_dir="$(dirname -- "$(readlink -f -- "$0")")"
+POST_JS="${driver_dir}/node-env.js"
+
+mode='link'
+output=''
+argv=( "$@" )
+
+while [ $# -ne 0 ]
+do
+   case "$1" in
+      -c|-E|-S|-M|-MM|--version|--help|-dumpmachine|-dumpversion|-print-*)
+         mode='compile'
+      ;;
+
+      -o)
+         shift
+         output="$1"
+      ;;
+
+      -o*)
+         output="${1#-o}"
+      ;;
+   esac
+   shift
+done
+
+if [ "${mode}" = 'compile' ]
+then
+   exec "${MULLE_CLANG}" \
+      --target=wasm32-unknown-unknown \
+      --sysroot="${EMSCRIPTEN_SYSROOT}" \
+      "${argv[@]}" \
+      -mllvm -enable-emscripten-sjlj
+fi
+
+#
+# Link. emcc must not see the sources: its clang is a vanilla clang without
+# the mulle-objc runtime. Compile them with mulle-clang first, then hand the
+# objects to emcc.
+#
+tmpdir="`mktemp -d "${TMPDIR:-/tmp}/mulle-clang-wasm32.XXXXXX"`"
+trap 'rm -rf "${tmpdir}"' EXIT
+
+ccflags=( -O0 -g )
+linkargs=()
+inputs=()
+sources=()
+
+i=0
+argc=${#argv[@]}
+while [ ${i} -lt ${argc} ]
+do
+   arg="${argv[${i}]}"
+   case "${arg}" in
+      --target=*|--sysroot=*|--target)
+         :
+      ;;
+
+      -o)
+         i=$(( i + 1 ))
+      ;;
+
+      -o*)
+         :
+      ;;
+
+      -isysroot)
+         i=$(( i + 1 ))
+      ;;
+
+      -L|-l)
+         linkargs+=( "${arg}" "${argv[${i} + 1]}" )
+         i=$(( i + 1 ))
+      ;;
+
+      -L*|-l*|-Wl,*)
+         #
+         # wasm-ld is not a Unix linker: drop the ELF-only incantations that
+         # mulle-platform emits for linux. Emscripten also has no libpthread,
+         # libdl, librt or libm, they are all part of libc there.
+         #
+         case "${arg}" in
+            -lpthread|-ldl|-lrt|-lm)
+               :
+            ;;
+
+            -Wl,*)
+               IFS=',' read -r -a parts <<< "${arg#-Wl,}"
+               keep=''
+               for part in "${parts[@]}"
+               do
+                  case "${part}" in
+                     --as-needed|--no-as-needed|--export-dynamic|'-E'|'-z'*)
+                        :
+                     ;;
+
+                     -rpath*|--rpath*|-R*)
+                        :
+                     ;;
+
+                     *)
+                        keep="${keep:+${keep},}${part}"
+                     ;;
+                  esac
+               done
+               unset IFS
+               [ -n "${keep}" ] && linkargs+=( "-Wl,${keep}" )
+            ;;
+
+            *)
+               linkargs+=( "${arg}" )
+            ;;
+         esac
+      ;;
+
+      *.o|*.obj|*.a|*.so|*.dylib|*.dll|*.wasm)
+         #
+         # NB: mulle-make/CMake name the objects <name>.obj, so *.o alone is
+         # not enough. Missing them here silently drops all user code from the
+         # link, because -sERROR_ON_UNDEFINED_SYMBOLS=0 then hides the missing
+         # main as well.
+         #
+         inputs+=( "${arg}" )
+      ;;
+
+      *.c|*.m|*.mm|*.cpp|*.cc|*.cxx|*.C|*.S|*.s)
+         sources+=( "${arg}" )
+      ;;
+
+      -O*|-g*|-f*|-W*|-D*|-U*|-I*|-std=*|-m*|-pthread|-isystem)
+         if [ "${arg}" = '-isystem' ]
+         then
+            ccflags+=( "${arg}" "${argv[${i} + 1]}" )
+            i=$(( i + 1 ))
+         else
+            ccflags+=( "${arg}" )
+         fi
+      ;;
+
+      *)
+         ccflags+=( "${arg}" )
+      ;;
+   esac
+   i=$(( i + 1 ))
+done
+
+n=0
+for source in "${sources[@]}"
+do
+   obj="${tmpdir}/${n}.o"
+   n=$(( n + 1 ))
+   if ! "${MULLE_CLANG}" \
+      --target=wasm32-unknown-unknown \
+      --sysroot="${EMSCRIPTEN_SYSROOT}" \
+      -mllvm -enable-emscripten-sjlj \
+      -c -o "${obj}" \
+      "${ccflags[@]}" \
+      "${source}"
+   then
+      exit 1
+   fi
+   inputs+=( "${obj}" )
+done
+
+# emcc without -o writes a.out.js/a.out.wasm
+[ -n "${output}" ] || output='a.out'
+
+js="${output}.js"
+
+if ! "${EMCC}" \
+   -g \
+   -sENVIRONMENT=node,web \
+   -sALLOW_MEMORY_GROWTH=1 \
+   -sEXIT_RUNTIME=1 \
+   -sERROR_ON_UNDEFINED_SYMBOLS=1 \
+   --post-js "${POST_JS}" \
+   -o "${js}" \
+   "${inputs[@]}" \
+   "${linkargs[@]}"
+then
+   exit 1
+fi
+
+#
+# Replace the .js with a launcher, keeping the .js under <output>.js.
+# mulle-test (and anything else) can now run <output> directly.
+#
+# The .js and .wasm stay next to the build output (<output>.js). Tools that
+# build out of tree and then copy just the executable elsewhere (mulle-test
+# does this) leave the sidecars behind, so the launcher also looks into a
+# sibling "kitchen" build directory.
+#
+cat > "${output}" <<EOF
+#! /bin/sh
+#
+# generated by mulle-clang-wasm32: run the wasm32 build with node
+#
+here="\`dirname "\$0"\`"
+name="\`basename "\$0"\`"
+for js in "\${here}/\${name}.js" "\${here}/kitchen/\${name}.js"
+do
+   if [ -f "\${js}" ]
+   then
+      exec node "\${js}" "\$@"
+   fi
+done
+echo "\${name}: cannot find \${name}.js (build it first)" >&2
+exit 1
+EOF
+
+chmod +x "${output}"

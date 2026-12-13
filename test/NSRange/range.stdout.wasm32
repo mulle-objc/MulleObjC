@@ -1,0 +1,27 @@
+a: [3,4]
+b: [10,2]
+a.location 3
+a.length 4
+a.max 7
+a contains 5: YES
+a contains 7: NO
+a == a: YES
+union: [3,9]
+intersect: [0,0]
+combine: [3,5]
+combinable: YES
+not combinable: NO
+compare a<b -1
+compare a==a 0
+pcompare a<b -1
+intersects: YES
+no intersect: NO
+full: [0,-1]
+sub0: [0,3]
+sub1: [5,5]
+ins0: [0,3]
+ins1: [5,5]
+valid: YES
+invalid: NO
+clamped: [2147483647,0]
+utf8 [3,4]

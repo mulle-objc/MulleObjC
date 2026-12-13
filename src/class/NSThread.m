@@ -821,7 +821,14 @@ static mulle_thread_rval_t   bouncyBounce( void *arg)
    {
       // undo this
       self->_isDetached = NO;
-      _mulle_objc_universe_release( universe);
+      //
+      // MEMO: do NOT _mulle_objc_universe_release here. With pedantic_exit
+      // (or wait_threads_on_exit) a release from the main thread waits until
+      // the retain count drops to zero, but bouncyBounce never ran, so the
+      // count stays at the one we just added and the main thread spins
+      // forever. On the single-threaded backend mulle_thread_yield is a no-op,
+      // so it is a hard hang. The error below is fatal anyway.
+      //
       [self release];
 
       __mulle_objc_universe_raise_errno( universe, "thread creation");
