@@ -613,10 +613,20 @@ static inline void   *MulleObjectGetKeyForString( MulleDynamicObject *self, id k
 //
 // GET ACCESSORS (need willReadRelationship code for object)
 //
+// MEMO: all functions below are installed as method implementations, so they
+//       must match mulle_objc_implementation_t exactly:
+//
+//          void *(*)( void *, mulle_objc_methodid_t, void *)
+//
+//       Returning void looks harmless (the caller ignores the rvalue, as these
+//       are setters), but wasm `call_indirect` type-checks the callee and traps
+//       with "null function or function signature mismatch". So keep the
+//       `void *` return and `return( NULL);` even though nothing uses it.
+//
 MULLE_C_NONNULL_FIRST
 static void   *_MulleObjectVoidPointerGetter( MulleDynamicObject *self,
-                                              mulle_objc_methodid_t _cmd,
-                                              void *_param)
+                                             mulle_objc_methodid_t _cmd,
+                                             void *_param)
 {
    void   *value;
 
@@ -627,8 +637,8 @@ static void   *_MulleObjectVoidPointerGetter( MulleDynamicObject *self,
 
 MULLE_C_NONNULL_FIRST
 static void   *_MulleObjectAssignGetterWillReadRelationship( MulleDynamicObject *self,
-                                                             mulle_objc_methodid_t _cmd,
-                                                             void *_param)
+                                                            mulle_objc_methodid_t _cmd,
+                                                            void *_param)
 {
    id                       old;
    id                       changed;
@@ -647,8 +657,8 @@ static void   *_MulleObjectAssignGetterWillReadRelationship( MulleDynamicObject 
 // this is also used by
 MULLE_C_NONNULL_FIRST
 static void   *_MulleObjectRetainGetterWillReadRelationship( MulleDynamicObject *self,
-                                                             mulle_objc_methodid_t _cmd,
-                                                             void *_param)
+                                                            mulle_objc_methodid_t _cmd,
+                                                            void *_param)
 {
    id                       old;
    id                       changed;
@@ -667,7 +677,7 @@ static void   *_MulleObjectRetainGetterWillReadRelationship( MulleDynamicObject 
 }
 
 
-void   _MulleDynamicObjectValueGetter( MulleDynamicObject *self,
+void   *_MulleDynamicObjectValueGetter( MulleDynamicObject *self,
                                        mulle_objc_methodid_t _cmd,
                                        void *_param)
 {
@@ -675,7 +685,18 @@ void   _MulleDynamicObjectValueGetter( MulleDynamicObject *self,
 
    // this is superslow, as we walk all properties worst case... so CGRect will suffer badly
    value = _mulle__pointermap_get( &self->__ivars, (void *) (uintptr_t) _cmd);
+   if( ! value)
+      return( NULL);
+
    [value getValue:_param];
+   //
+   // A struct-returning IMP fills _param and returns a pointer to it. The
+   // compiler generated caller treats a NULL return as "no value" (nil
+   // receiver) and zeroes the destination, so returning NULL here would
+   // discard the struct we just wrote. Lose the `return( _param)` and
+   // struct properties silently read as zero on wasm32.
+   //
+   return( _param);
 }
 
 
@@ -683,7 +704,7 @@ void   _MulleDynamicObjectValueGetter( MulleDynamicObject *self,
 // SET ACCESSORS (need willReadRelationship code for object)
 //
 MULLE_C_NONNULL_FIRST
-static void   _MulleObjectVoidPointerSetter( MulleDynamicObject *self,
+static void   *_MulleObjectVoidPointerSetter( MulleDynamicObject *self,
                                              mulle_objc_methodid_t _cmd,
                                              void *_param)
 {
@@ -693,20 +714,21 @@ static void   _MulleObjectVoidPointerSetter( MulleDynamicObject *self,
    key       = MulleObjectGetKeyForSelector( self, _cmd);
    allocator = MulleObjCInstanceGetAllocator( self);
    _mulle__pointermap_set( &self->__ivars, key, _param, allocator);
+   return( NULL);
 }
 
 MULLE_C_NONNULL_FIRST
-static void   _MulleObjectVoidPointerSetterWillChange( MulleDynamicObject *self,
+static void   *_MulleObjectVoidPointerSetterWillChange( MulleDynamicObject *self,
                                                        mulle_objc_methodid_t _cmd,
                                                        void *_param)
 {
    _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
-   _MulleObjectVoidPointerSetter( self, _cmd, _param);
+   return( _MulleObjectVoidPointerSetter( self, _cmd, _param));
 }
 
 
 MULLE_C_NONNULL_FIRST
-static void   _MulleObjectStrdupSetter( MulleDynamicObject *self,
+static void   *_MulleObjectStrdupSetter( MulleDynamicObject *self,
                                         mulle_objc_methodid_t _cmd,
                                         void *_param)
 {
@@ -720,21 +742,22 @@ static void   _MulleObjectStrdupSetter( MulleDynamicObject *self,
    value     = mulle_allocator_strdup( allocator, _param);
    old       = _mulle__pointermap_update( &self->__ivars, key, value, allocator);
    mulle_allocator_free( allocator, old);
+   return( NULL);
 }
 
 
 MULLE_C_NONNULL_FIRST
-static void   _MulleObjectStrdupSetterWillChange( MulleDynamicObject *self,
-                                                       mulle_objc_methodid_t _cmd,
-                                                       void *_param)
+static void   *_MulleObjectStrdupSetterWillChange( MulleDynamicObject *self,
+                                                  mulle_objc_methodid_t _cmd,
+                                                  void *_param)
 {
    _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
-   _MulleObjectStrdupSetter( self, _cmd, _param);
+   return( _MulleObjectStrdupSetter( self, _cmd, _param));
 }
 
 
 MULLE_C_NONNULL_FIRST
-static void   _MulleObjectRetainSetter( MulleDynamicObject *self,
+static void   *_MulleObjectRetainSetter( MulleDynamicObject *self,
                                         mulle_objc_methodid_t _cmd,
                                         void *_param)
 {
@@ -748,21 +771,22 @@ static void   _MulleObjectRetainSetter( MulleDynamicObject *self,
    key       = MulleObjectGetKeyForSelector( self, _cmd);
    old       = _mulle__pointermap_update( &self->__ivars, key, value, allocator);
    [old autorelease];
+   return( NULL);
 }
 
 
 MULLE_C_NONNULL_FIRST
-static void   _MulleObjectRetainSetterWillChange( MulleDynamicObject *self,
+static void   *_MulleObjectRetainSetterWillChange( MulleDynamicObject *self,
                                                   mulle_objc_methodid_t _cmd,
                                                   void *_param)
 {
    _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
-   _MulleObjectRetainSetter( self, _cmd, _param);
+   return( _MulleObjectRetainSetter( self, _cmd, _param));
 }
 
 
 MULLE_C_NONNULL_FIRST
-static void   _MulleObjectCopySetter( MulleDynamicObject *self,
+static void   *_MulleObjectCopySetter( MulleDynamicObject *self,
                                       mulle_objc_methodid_t _cmd,
                                       void *_param)
 {
@@ -776,21 +800,22 @@ static void   _MulleObjectCopySetter( MulleDynamicObject *self,
    key       = MulleObjectGetKeyForSelector( self, _cmd);
    old       = _mulle__pointermap_update( &self->__ivars, key, value, allocator);
    [old autorelease];
+   return( NULL);
 }
 
 
 MULLE_C_NONNULL_FIRST
-static void   _MulleObjectCopySetterWillChange( MulleDynamicObject *self,
+static void   *_MulleObjectCopySetterWillChange( MulleDynamicObject *self,
                                                 mulle_objc_methodid_t _cmd,
                                                 void *_param)
 {
    _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
-   _MulleObjectCopySetter( self, _cmd, _param);
+   return( _MulleObjectCopySetter( self, _cmd, _param));
 }
 
 
 MULLE_C_NONNULL_FIRST
-static void   _MulleObjectGenericValueSetter( MulleDynamicObject *self,
+static void   *_MulleObjectGenericValueSetter( MulleDynamicObject *self,
                                               mulle_objc_methodid_t _cmd,
                                               void *_param)
 {
@@ -814,16 +839,17 @@ static void   _MulleObjectGenericValueSetter( MulleDynamicObject *self,
    allocator = MulleObjCInstanceGetAllocator( self);
    old       = _mulle__pointermap_update( &self->__ivars, key, value, allocator);
    [old autorelease];
+   return( NULL);
 }
 
 
 MULLE_C_NONNULL_FIRST
-static void   _MulleObjectGenericValueSetterWillChange( MulleDynamicObject *self,
+static void   *_MulleObjectGenericValueSetterWillChange( MulleDynamicObject *self,
                                                         mulle_objc_methodid_t _cmd,
                                                         void *_param)
 {
    _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
-   _MulleObjectGenericValueSetter( self, _cmd, _param);
+   return( _MulleObjectGenericValueSetter( self, _cmd, _param));
 }
 
 
@@ -1109,7 +1135,7 @@ static void   retain_complain( struct _mulle_objc_property *property,
 }
 
 
-static void   _MulleObjectAdder( MulleDynamicObject *self,
+static void   *_MulleObjectAdder( MulleDynamicObject *self,
                                  mulle_objc_methodid_t _cmd,
                                  void *_param)
 {
@@ -1121,21 +1147,22 @@ static void   _MulleObjectAdder( MulleDynamicObject *self,
    container = _mulle__pointermap_get( &self->__ivars, key);
    value     = (id) _param;
    [container addObject:(id) value];
+   return( NULL);
 }
 
 
 MULLE_C_NONNULL_FIRST
-static void   _MulleObjectAdderWillChange( MulleDynamicObject *self,
+static void   *_MulleObjectAdderWillChange( MulleDynamicObject *self,
                                            mulle_objc_methodid_t _cmd,
                                            void *_param)
 {
    mulle_objc_object_call_inline_partial( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
-   _MulleObjectAdder( self, _cmd, _param);
+   return( _MulleObjectAdder( self, _cmd, _param));
 }
 
 
 MULLE_C_NONNULL_FIRST
-static void   _MulleObjectAdderWillReadRelationship( MulleDynamicObject *self,
+static void   *_MulleObjectAdderWillReadRelationship( MulleDynamicObject *self,
                                                      mulle_objc_methodid_t _cmd,
                                                      void *_param)
 {
@@ -1147,16 +1174,17 @@ static void   _MulleObjectAdderWillReadRelationship( MulleDynamicObject *self,
    container = _MulleObjectRetainGetterWillReadRelationship( self, (mulle_objc_methodid_t) (uintptr_t) key, _param);
    value     = (id) _param;
    [container addObject:value];
+   return( NULL);
 }
 
 
 MULLE_C_NONNULL_FIRST
-static void   _MulleObjectAdderWillChangeAndReadRelationship( MulleDynamicObject *self,
+static void   *_MulleObjectAdderWillChangeAndReadRelationship( MulleDynamicObject *self,
                                                               mulle_objc_methodid_t _cmd,
                                                               void *_param)
 {
    mulle_objc_object_call_inline_partial( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
-   _MulleObjectAdderWillReadRelationship( self, _cmd, _param);
+   return( _MulleObjectAdderWillReadRelationship( self, _cmd, _param));
 }
 
 
@@ -1199,9 +1227,9 @@ static void
 }
 
 
-static void   _MulleObjectRemover( MulleDynamicObject *self,
-                                         mulle_objc_methodid_t _cmd,
-                                         void *_param)
+static void   *_MulleObjectRemover( MulleDynamicObject *self,
+                                   mulle_objc_methodid_t _cmd,
+                                   void *_param)
 {
    id <MulleObjCContainerProperty>  container;
    void                             *key;
@@ -1211,19 +1239,20 @@ static void   _MulleObjectRemover( MulleDynamicObject *self,
    container = _mulle__pointermap_get( &self->__ivars, key);
    value     = (id) _param;
    [container removeObject:(id) value];
+   return( NULL);
 }
 
 
-static void   _MulleObjectRemoverWillChange( MulleDynamicObject *self,
-                                           mulle_objc_methodid_t _cmd,
-                                           void *_param)
+static void   *_MulleObjectRemoverWillChange( MulleDynamicObject *self,
+                                             mulle_objc_methodid_t _cmd,
+                                             void *_param)
 {
    mulle_objc_object_call_inline_partial( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
-   _MulleObjectRemover( self, _cmd, _param);
+   return( _MulleObjectRemover( self, _cmd, _param));
 }
 
 
-static void   _MulleObjectRemoverWillReadRelationship( MulleDynamicObject *self,
+static void   *_MulleObjectRemoverWillReadRelationship( MulleDynamicObject *self,
                                                        mulle_objc_methodid_t _cmd,
                                                        void *_param)
 {
@@ -1235,16 +1264,16 @@ static void   _MulleObjectRemoverWillReadRelationship( MulleDynamicObject *self,
    value     = (id) _param;
    container = _MulleObjectRetainGetterWillReadRelationship( self, (mulle_objc_methodid_t) (uintptr_t) key, _param);
    [container removeObject:(id) value];
-
+   return( NULL);
 }
 
 
-static void   _MulleObjectRemoverWillChangeAndReadRelationship( MulleDynamicObject *self,
+static void   *_MulleObjectRemoverWillChangeAndReadRelationship( MulleDynamicObject *self,
                                                                 mulle_objc_methodid_t _cmd,
                                                                 void *_param)
 {
    mulle_objc_object_call_inline_partial( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
-   _MulleObjectRemoverWillReadRelationship( self, _cmd, _param);
+   return( _MulleObjectRemoverWillReadRelationship( self, _cmd, _param));
 }
 
 

@@ -224,21 +224,23 @@
 
 
 MULLE_C_NONNULL_FIRST
-static void   _MulleDynamicObjectRangeSetter( MulleDynamicObject *self,
-                                              mulle_objc_methodid_t _cmd,
-                                              void *_param)
+static void   *_MulleDynamicObjectRangeSetter( MulleDynamicObject *self,
+                                               mulle_objc_methodid_t _cmd,
+                                               void *_param)
 {
    _MulleDynamicObjectValueSetter( self, _cmd, _param, @encode( NSRange));
+   return( NULL);
 }
 
 
 MULLE_C_NONNULL_FIRST
-static void   _MulleDynamicObjectRangeSetterWillChange( MulleDynamicObject *self,
-                                                        mulle_objc_methodid_t _cmd,
-                                                       void *_param)
+static void   *_MulleDynamicObjectRangeSetterWillChange( MulleDynamicObject *self,
+                                                         mulle_objc_methodid_t _cmd,
+                                                         void *_param)
 {
    _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
    _MulleDynamicObjectValueSetter( self, _cmd, _param, @encode( NSRange));
+   return( NULL);
 }
 
 

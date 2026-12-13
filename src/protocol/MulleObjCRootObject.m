@@ -146,8 +146,9 @@ static id  self_nop( id self, SEL sel, void *param)
 
 
 
-static void  void_nop( id self, SEL sel, void *param)
+static void  *void_nop( id self, SEL sel, void *param)
 {
+   return( NULL);
 }
 
 

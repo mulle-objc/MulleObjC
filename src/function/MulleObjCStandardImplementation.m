@@ -65,21 +65,24 @@ id   MulleObjCStandardAutorelease( id self, SEL sel, void *param)
 }
 
 
-void   MulleObjCStandardDealloc( id self, SEL sel)
+void   *MulleObjCStandardDealloc( id self, SEL sel, void *param)
 {
    _MulleObjCStandardDeallocInline( self, sel);
+   return( NULL);
 }
 
 
-void   MulleObjCStandardFinalize( id self, SEL sel)
+void   *MulleObjCStandardFinalize( id self, SEL sel, void *param)
 {
    _MulleObjCStandardFinalizeInline( self, sel);
+   return( NULL);
 }
 
 
-void   MulleObjCStandardRelease( id self, SEL sel)
+void   *MulleObjCStandardRelease( id self, SEL sel, void *param)
 {
    _MulleObjCStandardReleaseInline( self, sel);
+   return( NULL);
 }
 
 

@@ -182,11 +182,11 @@ static inline void   _MulleObjectNumberSetter( MulleObject *self,
 }
 
 
-static inline void   _MulleObjectValueGetter( MulleObject *self,
+static inline void   *_MulleObjectValueGetter( MulleObject *self,
                                               SEL _cmd,
                                               void *_param)
 {
-   _MulleDynamicObjectValueGetter( self, _cmd, _param);
+   return( _MulleDynamicObjectValueGetter( self, _cmd, _param));
 }
 
 

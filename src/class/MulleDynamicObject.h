@@ -131,7 +131,7 @@ void   _MulleDynamicObjectNumberSetter( MulleDynamicObject *self, SEL selector, 
 
 MULLE_C_NONNULL_FIRST 
 MULLE_OBJC_GLOBAL
-void   _MulleDynamicObjectValueGetter( MulleDynamicObject *self, SEL selector, void *_param);
+void   *_MulleDynamicObjectValueGetter( MulleDynamicObject *self, SEL selector, void *_param);
 
 
 MULLE_C_NONNULL_FIRST 
