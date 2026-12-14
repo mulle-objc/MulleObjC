@@ -10,7 +10,7 @@
       repo="MulleObjC";
       homepage="https://github.com/mulle-objc/MulleObjC";
       license="BSD-3-Clause";
-      version="0.31.0";
+      version="0.32.0";
    };
    dependencies =
    (
