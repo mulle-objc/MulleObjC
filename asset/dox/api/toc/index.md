@@ -811,7 +811,7 @@ typedef NS_ENUM(NSInteger, MulleObjCGenericType) {
 - `void *_MulleDynamicObjectForward(id self, SEL _cmd, void *args, int *fail)` — Inline forward hook for dynamic properties
 - `void _MulleDynamicObjectValueSetter(MulleDynamicObject *self, SEL selector, void *_param, char *objcType)`
 - `void _MulleDynamicObjectNumberSetter(MulleDynamicObject *self, SEL selector, void *_param, char *objcType)`
-- `void _MulleDynamicObjectValueGetter(MulleDynamicObject *self, SEL selector, void *_param)`
+- `void *_MulleDynamicObjectValueGetter(MulleDynamicObject *self, SEL selector, void *_param)`
 - `struct _mulle_objc_property *_MulleObjCClassPointerSearchDynamicProperty(struct _mulle_objc_infraclass **infra_p, mulle_objc_methodid_t methodid)`
 - `MulleObjCGenericType _MulleObjCGenericTypeOfProperty(struct _mulle_objc_property *property)`
 - `MulleObjCGenericType _MulleObjCGenericTypeOfSignature(char *signature)`

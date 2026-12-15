@@ -1,3 +1,42 @@
+## 0.32.0
+
+
+* Document fetching mulle-core and mulle-core-all-load via CMake FetchContent in the README
+* Correct the `_MulleDynamicObjectValueGetter` signature to show its `void *` return type in the API table of contents
+
+
+
+* accessor void * return requires a 0.1.0 increment
+
+
+
+
+
+
+* API documentation now covers the key-based accessors on dynamic objects: `mulleValueForKey:`, `mulleSetValue:forKey:` and `mulleRemoveValueForKey:`
+
+
+
+* Remove the misplaced `MULLE_C_NO_RETURN` from the MulleObjCTAOFailureHandler function pointer typedef, where it applies to a type rather than a declaration, which gcc ignored with -Wattributes and clang silently accepted.
+* Add the missing license header to mulle-objc-startup-private.inc.
+
+
+
+
+
+
+feature: add key-based value access to dynamic objects
+
+* new `-mulleValueForKey:`, `-mulleSetValue:forKey:` and `-mulleRemoveValueForKey:` on `MulleDynamicObject`, addressing the same storage and ownership rules as the generated property accessors
+* dynamically synthesize accessor descriptors for properties with custom or renamed accessors, so such selectors resolve through forwarding
+* fully-dynamic object forwarding is now always compiled in, no longer gated behind ``HAVE_FULLY_DYNAMIC_MULLE_DYNAMIC_OBJECT``
+* `MulleObjCSingleton` is now inherited down the hierarchy: adopt the mixin once and subclasses are automatically their own singletons
+* a second `MulleObjCSingleton` adoption in a hierarchy is reported through the internal inconsistency handler instead of an `assert`, so it fires in Debug, Release and coverage builds alike
+* fix Release (non-TAO) builds aborting in `-[MulleObject initNoLock]` and `popStandardInvocation` by guarding the TAO-only object header setter
+* fix `NSInvocation` creation for zero-argument selectors, which no longer write into a nonexistent argument slot
+* **BREAKING** the universe configuration `setup` callback now returns `struct `_mulle_objc_universefoundationinfo` *` instead of `void`
+
+
 ## 0.31.0
 
 
