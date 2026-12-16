@@ -1,6 +1,9 @@
 ## 0.32.0
 
 
+
+
+
 * Document fetching mulle-core and mulle-core-all-load via CMake FetchContent in the README
 * Correct the `_MulleDynamicObjectValueGetter` signature to show its `void *` return type in the API table of contents
 
