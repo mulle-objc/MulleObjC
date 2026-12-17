@@ -1,3 +1,8 @@
+## 0.32.1
+
+* fix `-mulleRemoveValueForKey:` to release the removed value like `-finalize` does; previously removed objects and `strdup`'ed strings leaked
+* add `MulleDynamicObject/remove-value` as a regression test
+
 ## 0.32.0
 
 
