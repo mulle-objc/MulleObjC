@@ -43,13 +43,18 @@ int  main( int argc, char *argv[])
    [plain mulleGainAccess];
    mulle_printf( "after gain:        %btd\n", [plain mulleIsAccessible]);
 
-   // Relinquish puts it into "no thread" state, so it is no longer
-   // accessible until the autorelease pool handing it back.
+   // Relinquish adds the transfer retain and pulls the object from the
+   // pool. Without TAO (the default for released compilers) there is no
+   // thread affinity to clear, so it stays accessible.
    [plain mulleRelinquishAccess];
    mulle_printf( "after relinquish:  %btd\n", [plain mulleIsAccessible]);
 
+   // Hand it back to this thread: gainAccess autoreleases the transfer
+   // retain, which the pool releases again when it drains.
+   [plain mulleGainAccess];
+
    // A thread safe object is always accessible, by any thread/nil.
-   shared = [[Shared alloc] init];
+   shared = [Shared instance];
    mulle_printf( "shared threadsafe: %btd\n", [shared mulleIsThreadSafe]);
    mulle_printf( "shared accessible: %btd\n", [shared mulleIsAccessible]);
    mulle_printf( "shared by main:    %btd\n", [shared mulleIsAccessibleByThread:[NSThread mainThread]]);

@@ -33,7 +33,7 @@ int  main( int argc, char *argv[])
    NSUInteger       after;
 
    // ---- MulleObjCImmutable ----
-   immutable     = [[ImmutableThing alloc] init];
+   immutable     = [ImmutableThing instance];
    immutableCopy = [immutable copy];
    // an immutable copy is the same object (just retained)
    mulle_printf( "copy same:   %btd\n", immutableCopy == immutable);

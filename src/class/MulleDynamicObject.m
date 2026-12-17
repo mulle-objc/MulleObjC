@@ -924,15 +924,34 @@ void   _MulleDynamicObjectNumberSetter( MulleDynamicObject *self,
 
 - (void) mulleRemoveValueForKey:(id) key
 {
-   void   *mapKey;
+   struct _mulle_objc_infraclass   *infra;
+   struct _mulle_objc_property     *property;
+   struct mulle_allocator          *allocator;
+   struct mulle_pointerpair        pair;
+   void                            *mapKey;
 
    mapKey = MulleObjectGetKeyForString( self, key);
    if( ! mapKey)
       return;
 
+   pair.key   = mapKey;
+   pair.value = _mulle__pointermap_get( &self->__ivars, mapKey);
+   if( ! pair.value)
+      return;
+
+   // The map is non-owning, so the value that -mulleSetValue:forKey: retained
+   // has to be released here, just like -finalize does for the values it walks.
+   infra     = _mulle_objc_class_as_infraclass( _mulle_objc_object_get_non_tps_isa( self));
+   property  = _MulleObjCClassPointerSearchDynamicProperty( &infra, (mulle_objc_methodid_t) (uintptr_t) mapKey);
+   allocator = MulleObjCInstanceGetAllocator( self);
+
    _mulle__pointermap_remove( &self->__ivars,
                               mapKey,
-                              MulleObjCInstanceGetAllocator( self));
+                              allocator);
+   release_generic_value( &self->__ivars,
+                          &pair,
+                          property,
+                          allocator);
 }
 
 

@@ -47,12 +47,12 @@ int  main( int argc, char *argv[])
    // zombify a fresh (not yet deallocated) object, non-shredding
    zombie = [[NSObject alloc] init];
    MulleObjCZombifyObject( zombie, 0);
-   mulle_printf( "%btd\n", *(Class *) zombie != [NSObject class]);
+   mulle_printf( "%btd\n", (void *) _mulle_objc_object_get_infraclass( zombie) != (void *) [NSObject class]);
 
    // zombify with shredding (overwrites the payload), still leaves a zombie isa
    zombie = [[NSObject alloc] init];
    MulleObjCZombifyObject( zombie, 1);
-   mulle_printf( "%btd\n", *(Class *) zombie != [NSObject class]);
+   mulle_printf( "%btd\n", (void *) _mulle_objc_object_get_infraclass( zombie) != (void *) [NSObject class]);
 
    // nil zombify is a no-op (static inline guard)
    MulleObjCZombifyObject( nil, 0);

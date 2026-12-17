@@ -27,7 +27,7 @@ int  main( int argc, char *argv[])
    BOOL        found;
    BOOL        locked;
 
-   leaf = [[Leaf alloc] init];
+   leaf = [Leaf instance];
 
    // a plain instance is not a root object
    mulle_printf( "is root: %btd\n", [leaf _isRootObject]);

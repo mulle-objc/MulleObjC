@@ -5,7 +5,7 @@ plain by nil:      YES
 plain autoreleased:NO
 plain strategy:    0
 after gain:        YES
-after relinquish:  NO
+after relinquish:  YES
 shared threadsafe: YES
 shared accessible: YES
 shared by main:    YES

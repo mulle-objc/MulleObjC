@@ -96,7 +96,8 @@
 // property address the same slot, so key normalisation agrees with the
 // accessors. Ownership follows the accessors: the value is retained and the
 // previous value autoreleased. Setting nil stores NULL, just like the
-// accessors do. Use -mulleRemoveValueForKey: to remove an entry entirely.
+// accessors do. -mulleRemoveValueForKey: releases the removed value as well
+// (it does not just drop the entry).
 //
 - (id) mulleValueForKey:(id) key;
 - (void) mulleSetValue:(id) value
