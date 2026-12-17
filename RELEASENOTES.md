@@ -1,3 +1,7 @@
+## 0.32.2
+
+* fix a race leak in `+[MulleObjCClassCluster alloc]`: when two threads cold-create the same class cluster placeholder, the thread that loses the publish race now frees the placeholder it allocated instead of leaking it
+
 ## 0.32.1
 
 * fix `-mulleRemoveValueForKey:` to release the removed value like `-finalize` does; previously removed objects and `strdup`'ed strings leaked

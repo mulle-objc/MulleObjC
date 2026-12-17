@@ -214,6 +214,14 @@ void   _mulle_objc_warn_classcluster( struct _mulle_objc_infraclass *self)
                                                    placeholder);
          return( (MulleObjCClassCluster *) placeholder);
       }
+
+      //
+      // Another thread was faster and published its placeholder. Ours was
+      // never stored anywhere, so hand it back to the universe allocator it
+      // came from (see MulleObjCNewClassClusterPlaceholder) - otherwise every
+      // lost cold-start race leaks one placeholder.
+      //
+      [(id) placeholder __deallocClassCluster];
    }
 }
 
