@@ -88,7 +88,7 @@ The platform now exists in `mulle-objc-runtime` and the library builds with it:
 ```
 mulle-sde platform add --toolchain-file \
    cmake/toolchain--linux-wasip1--wasm32-wasip1--mulle-clang.cmake wasip1
-mulle-sde platform set wasip1 root /home/src/srcO/tools/wasi-sdk-34
+mulle-sde platform set wasip1 root $HOME/tools/wasi-sdk-34
 ```
 
 - `cmake/wasm/wasm32-wasip1-clang` is the driver. It compiles with mulle-clang
@@ -107,7 +107,7 @@ mulle-sde platform set wasip1 root /home/src/srcO/tools/wasi-sdk-34
   generic `mulle_socket_write_all` and `mulle_spawn_open` return -1 there, so
   the whole-archived archive has no dangling references.
 
-The wasi-sdk root lives at `/home/src/srcO/tools/wasi-sdk-34`. `mulle-sde exec`
-runs in a sandbox that cannot read `/home/nat`, so a sysroot below
-`/home/nat/opt` is invisible to the driver even though it is readable from a
+The wasi-sdk root lives at `$HOME/tools/wasi-sdk-34`. `mulle-sde exec`
+runs in a sandbox that cannot read the user's home directory, so a sysroot below
+`$HOME/opt` is invisible to the driver even though it is readable from a
 plain shell.

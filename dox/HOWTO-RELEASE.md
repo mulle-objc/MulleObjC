@@ -148,13 +148,13 @@ reside. It looks like this:
 ```
 #! /bin/sh
 
-SEARCH_PATH='/home/src/srcO/mulle-c'
-SEARCH_PATH="${SEARCH_PATH}:/home/src/srcO/mulle-core"
-SEARCH_PATH="${SEARCH_PATH}:/home/src/srcO/mulle-concurrent"
-SEARCH_PATH="${SEARCH_PATH}:/home/src/srcO/mulle-objc"
-SEARCH_PATH="${SEARCH_PATH}:/home/src/srcO/mulle-objc-ports"
-SEARCH_PATH="${SEARCH_PATH}:/home/src/srcO/MulleFoundation"
-SEARCH_PATH="${SEARCH_PATH}:/home/src/srcO/MulleWeb"
+SEARCH_PATH='${HOME}/mulle-c'
+SEARCH_PATH="${SEARCH_PATH}:${HOME}/mulle-core"
+SEARCH_PATH="${SEARCH_PATH}:${HOME}/mulle-concurrent"
+SEARCH_PATH="${SEARCH_PATH}:${HOME}/mulle-objc"
+SEARCH_PATH="${SEARCH_PATH}:${HOME}/mulle-objc-ports"
+SEARCH_PATH="${SEARCH_PATH}:${HOME}/MulleFoundation"
+SEARCH_PATH="${SEARCH_PATH}:${HOME}/MulleWeb"
 
 mulle-env \
       --search-nearest \

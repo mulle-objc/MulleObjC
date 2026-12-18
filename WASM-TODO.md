@@ -75,7 +75,7 @@ to agree, which multiplied the change surface for no behavioural gain.
 `mulle-clang` from PATH). To test an uninstalled build tree:
 
 ```
-mulle-sde -DMULLE_CLANG=/home/src/srcL/mulle-clang-23.1.3/build/bin/clang \
+mulle-sde -DMULLE_CLANG=$HOME/mulle-clang-23.1.3/build/bin/clang \
    test --platform wasm32 craft
 ```
 
@@ -111,7 +111,7 @@ The second host now works end to end for the runtime library:
 - mulle-thread picks the `single` backend automatically (`__wasm__` without
   `_REENTRANT`).
 - platform is registered in mulle-objc-runtime (`mulle-sde platform add
-  --toolchain-file ... wasip1`, root `/home/src/srcO/tools/wasi-sdk-34`).
+  --toolchain-file ... wasip1`, root `$HOME/tools/wasi-sdk-34`).
 
 Verified with compiler `1e8c6bd8b89e` (source build):
 

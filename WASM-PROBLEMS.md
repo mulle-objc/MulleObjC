@@ -463,7 +463,7 @@ warning: undefined symbol: tss_get (referenced by root reference)
 Aborted(missing function: tss_get)
 ```
 
-`mulle-thread` (now at `/home/src/srcO/mulle-concurrent/mulle-thread`) selects
+`mulle-thread` (now at `~/mulle-concurrent/mulle-thread`) selects
 the C11 backend in the Emscripten sysroot, but Emscripten does not provide
 `tss_*`.
 
