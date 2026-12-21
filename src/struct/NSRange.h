@@ -211,9 +211,9 @@ static inline NSRange   MulleObjCMakeInvalidRange( void)
 
 
 
-static inline enum _MulleBool   MulleObjCRangeContainsRange( NSRange big, NSRange small)
+static inline enum _MulleBool   MulleObjCRangeContainsRange( NSRange big, NSRange smallRange)
 {
-   return( mulle_range_contains( big, small));
+   return( mulle_range_contains( big, smallRange));
 }
 
 
