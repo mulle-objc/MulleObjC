@@ -722,7 +722,11 @@ static void   *_MulleObjectVoidPointerSetterWillChange( MulleDynamicObject *self
                                                        mulle_objc_methodid_t _cmd,
                                                        void *_param)
 {
-   _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
+   {
+      void   *parameter[ 5];
+
+      _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, parameter);
+   }
    return( _MulleObjectVoidPointerSetter( self, _cmd, _param));
 }
 
@@ -751,7 +755,11 @@ static void   *_MulleObjectStrdupSetterWillChange( MulleDynamicObject *self,
                                                   mulle_objc_methodid_t _cmd,
                                                   void *_param)
 {
-   _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
+   {
+      void   *parameter[ 5];
+
+      _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, parameter);
+   }
    return( _MulleObjectStrdupSetter( self, _cmd, _param));
 }
 
@@ -780,7 +788,11 @@ static void   *_MulleObjectRetainSetterWillChange( MulleDynamicObject *self,
                                                   mulle_objc_methodid_t _cmd,
                                                   void *_param)
 {
-   _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
+   {
+      void   *parameter[ 5];
+
+      _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, parameter);
+   }
    return( _MulleObjectRetainSetter( self, _cmd, _param));
 }
 
@@ -809,7 +821,11 @@ static void   *_MulleObjectCopySetterWillChange( MulleDynamicObject *self,
                                                 mulle_objc_methodid_t _cmd,
                                                 void *_param)
 {
-   _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
+   {
+      void   *parameter[ 5];
+
+      _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, parameter);
+   }
    return( _MulleObjectCopySetter( self, _cmd, _param));
 }
 
@@ -848,7 +864,11 @@ static void   *_MulleObjectGenericValueSetterWillChange( MulleDynamicObject *sel
                                                         mulle_objc_methodid_t _cmd,
                                                         void *_param)
 {
-   _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
+   {
+      void   *parameter[ 5];
+
+      _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, parameter);
+   }
    return( _MulleObjectGenericValueSetter( self, _cmd, _param));
 }
 
@@ -1175,7 +1195,11 @@ static void   *_MulleObjectAdderWillChange( MulleDynamicObject *self,
                                            mulle_objc_methodid_t _cmd,
                                            void *_param)
 {
-   mulle_objc_object_call_inline_partial( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
+   {
+      void   *parameter[ 5];
+
+      mulle_objc_object_call_inline_partial( self, MULLE_OBJC_WILLCHANGE_METHODID, parameter);
+   }
    return( _MulleObjectAdder( self, _cmd, _param));
 }
 
@@ -1202,7 +1226,11 @@ static void   *_MulleObjectAdderWillChangeAndReadRelationship( MulleDynamicObjec
                                                               mulle_objc_methodid_t _cmd,
                                                               void *_param)
 {
-   mulle_objc_object_call_inline_partial( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
+   {
+      void   *parameter[ 5];
+
+      mulle_objc_object_call_inline_partial( self, MULLE_OBJC_WILLCHANGE_METHODID, parameter);
+   }
    return( _MulleObjectAdderWillReadRelationship( self, _cmd, _param));
 }
 
@@ -1266,7 +1294,11 @@ static void   *_MulleObjectRemoverWillChange( MulleDynamicObject *self,
                                              mulle_objc_methodid_t _cmd,
                                              void *_param)
 {
-   mulle_objc_object_call_inline_partial( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
+   {
+      void   *parameter[ 5];
+
+      mulle_objc_object_call_inline_partial( self, MULLE_OBJC_WILLCHANGE_METHODID, parameter);
+   }
    return( _MulleObjectRemover( self, _cmd, _param));
 }
 
@@ -1291,7 +1323,11 @@ static void   *_MulleObjectRemoverWillChangeAndReadRelationship( MulleDynamicObj
                                                                 mulle_objc_methodid_t _cmd,
                                                                 void *_param)
 {
-   mulle_objc_object_call_inline_partial( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
+   {
+      void   *parameter[ 5];
+
+      mulle_objc_object_call_inline_partial( self, MULLE_OBJC_WILLCHANGE_METHODID, parameter);
+   }
    return( _MulleObjectRemoverWillReadRelationship( self, _cmd, _param));
 }
 

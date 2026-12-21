@@ -132,7 +132,11 @@ static id   MulleObjCNewClassClusterPlaceholder( Class infraCls)
    // inherently thread safe with no affinity
    _mulle_objc_object_set_thread_id( placeholder, 0);
    if( imp)
-      (*imp)( placeholder, sel, NULL);
+   {
+      void   *parameter[ 5];
+
+      (*imp)( placeholder, sel, parameter);
+   }
 
 
    return( (MulleObjCClassCluster *) placeholder);

@@ -830,9 +830,11 @@ void   MulleObjCGainAccessToObjects( id *objects, NSUInteger count)
 
 - (id) performSelector:(SEL) sel
 {
+   void   *parameter[ 5];
+
    return( mulle_objc_object_call_inline_variable( self,
                                                            (mulle_objc_methodid_t) sel,
-                                                           (void *) self));
+                                                           parameter));
 }
 
 

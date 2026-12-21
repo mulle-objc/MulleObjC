@@ -178,7 +178,11 @@ static id   MulleObjCSingletonNew( Class self)
       imp    = _mulle_objc_class_lookup_implementation_noforward( cls, sel);
    }
    if( imp)
-      singleton = (*imp)( singleton, sel, singleton);
+   {
+      void   *parameter[ 5];
+
+      singleton = (*imp)( singleton, sel, parameter);
+   }
 
    if( ! singleton)
       abort();
@@ -312,7 +316,11 @@ id   MulleObjCSingletonCreate( Class self)
                                              0);
    assert( imp != (IMP) _mulle_objc_class_lookup_implementation( _mulle_objc_object_get_isa( self),
                                                                  _cmd));
-   (*imp)( self, _cmd, self);
+   {
+      void   *parameter[ 5];
+
+      (*imp)( self, _cmd, parameter);
+   }
 }
 
 

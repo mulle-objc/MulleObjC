@@ -1450,10 +1450,12 @@ void  MulleObjCTAOLogAndFail( struct _mulle_objc_object *obj,
          method = mulle_objc_class_search_method( cls, &args, 0, NULL);
          if( method)
          {
+            void   *parameter[ 5];
+
             imp          = mulle_objc_method_get_implementation( method);
 
 
-            strategy     = (uintptr_t) _mulle_objc_implementation_invoke( imp, obj, @selector( mulleTAOStrategy), obj);
+            strategy     = (uintptr_t) _mulle_objc_implementation_invoke( imp, obj, @selector( mulleTAOStrategy), parameter);
             strategyName = NS_ENUM_LOOKUP( MulleObjCTAOStrategy, strategy);
             mulle_buffer_sprintf( buffer, "and TAO strategy %s ", strategyName ? strategyName : "None");
          }

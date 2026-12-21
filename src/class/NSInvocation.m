@@ -71,6 +71,7 @@ void  __NSInvocationInvokeWithTargetAndMessageSignature( NSInvocation *invocatio
 {
    MulleObjCMethodSignatureTypeInfo   *infos;
    void                               *param;
+   void                               *parameter[ 5];
    void                               *rval;
    unsigned int                        callType;
 
@@ -91,12 +92,12 @@ void  __NSInvocationInvokeWithTargetAndMessageSignature( NSInvocation *invocatio
       break;
 
    case MulleObjCMetaABICallVoidVoidPtr:      // -(id)foo
-      rval = mulle_objc_object_call_inline_variable( target, sel, target);
+      rval = mulle_objc_object_call_inline_variable( target, sel, parameter);
       NSInvocationSetReturnValue( invocation, &rval);
       break;
 
    case MulleObjCMetaABICallVoidVoid:         // -(void)foo
-      mulle_objc_object_call_inline_variable( target, sel, target);
+      mulle_objc_object_call_inline_variable( target, sel, parameter);
       break;
 
    default:   // ParameterBlock pType — use _infos for correct offsets
@@ -205,6 +206,7 @@ static inline void
 {
    MulleObjCMethodSignatureTypeInfo   *infos;
    void                               *param;
+   void                               *parameter[ 5];
    void                               *rval;
    unsigned int                        callType;
 
@@ -219,7 +221,7 @@ static inline void
       break;
    case MulleObjCMetaABICallVoidVoidPtr:
    case MulleObjCMetaABICallVoidVoid:
-      param = target;
+      param = parameter;
       break;
    default:
       param = &storage[ infos[ 3].invocation_offset];

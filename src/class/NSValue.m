@@ -238,7 +238,11 @@ static void   *_MulleDynamicObjectRangeSetterWillChange( MulleDynamicObject *sel
                                                          mulle_objc_methodid_t _cmd,
                                                          void *_param)
 {
-   _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, self);
+   {
+      void   *parameter[ 5];
+
+      _mulle_objc_object_call_inline_full( self, MULLE_OBJC_WILLCHANGE_METHODID, parameter);
+   }
    _MulleDynamicObjectValueSetter( self, _cmd, _param, @encode( NSRange));
    return( NULL);
 }

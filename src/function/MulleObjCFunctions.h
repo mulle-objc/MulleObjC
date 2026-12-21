@@ -42,6 +42,14 @@
 
 #pragma mark - accessor shortcuts
 
+static inline void   *_MulleObjCObjectCall0( id obj, SEL sel)
+{
+   void   *parameter[ 5];
+
+   return( mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, parameter));
+}
+
+
 // BOOL
 static inline void   MulleObjCObjectSetBOOL( id obj, SEL sel, BOOL value)
 {
@@ -51,7 +59,7 @@ static inline void   MulleObjCObjectSetBOOL( id obj, SEL sel, BOOL value)
 
 static inline BOOL   MulleObjCObjectGetBOOL( id obj, SEL sel)
 {
-   return( (BOOL) (intptr_t) mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, obj));
+   return( (BOOL) (intptr_t) _MulleObjCObjectCall0( obj, sel));
 }
 
 
@@ -64,7 +72,7 @@ static inline void   MulleObjCObjectSetChar( id obj, SEL sel, char value)
 
 static inline char   MulleObjCObjectGetChar( id obj, SEL sel)
 {
-   return( (char) (intptr_t) mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, obj));
+   return( (char) (intptr_t) _MulleObjCObjectCall0( obj, sel));
 }
 
 
@@ -76,7 +84,7 @@ static inline void   MulleObjCObjectSetUnsignedChar( id obj, SEL sel, unsigned c
 
 static inline unsigned char   MulleObjCObjectGetUnsignedChar( id obj, SEL sel)
 {
-   return( (unsigned char) (uintptr_t) mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, obj));
+   return( (unsigned char) (uintptr_t) _MulleObjCObjectCall0( obj, sel));
 }
 
 
@@ -89,7 +97,7 @@ static inline void   MulleObjCObjectSetShort( id obj, SEL sel, short value)
 
 static inline short   MulleObjCObjectGetShort( id obj, SEL sel)
 {
-   return( (short) (intptr_t) mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, obj));
+   return( (short) (intptr_t) _MulleObjCObjectCall0( obj, sel));
 }
 
 
@@ -101,7 +109,7 @@ static inline void   MulleObjCObjectSetUnsignedShort( id obj, SEL sel, unsigned 
 
 static inline unsigned short   MulleObjCObjectGetUnsignedShort( id obj, SEL sel)
 {
-   return( (unsigned short) (uintptr_t) mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, obj));
+   return( (unsigned short) (uintptr_t) _MulleObjCObjectCall0( obj, sel));
 }
 
 
@@ -114,7 +122,7 @@ static inline void   MulleObjCObjectSetInt( id obj, SEL sel, int value)
 
 static inline int   MulleObjCObjectGetInt( id obj, SEL sel)
 {
-   return( (int) (intptr_t) mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, obj));
+   return( (int) (intptr_t) _MulleObjCObjectCall0( obj, sel));
 }
 
 
@@ -126,7 +134,7 @@ static inline void   MulleObjCObjectSetUnsignedInt( id obj, SEL sel, unsigned in
 
 static inline unsigned int   MulleObjCObjectGetUnsignedInt( id obj, SEL sel)
 {
-   return( (unsigned int) (uintptr_t) mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, obj));
+   return( (unsigned int) (uintptr_t) _MulleObjCObjectCall0( obj, sel));
 }
 
 
@@ -150,7 +158,7 @@ static inline long   MulleObjCObjectGetLong( id obj, SEL sel)
    mulle_metaabi_union_voidptr_parameter( struct { long a; })  param;
 
    if( sizeof( long) <= sizeof( intptr_t))
-      return( (long) (intptr_t) mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, obj));
+      return( (long) (intptr_t) _MulleObjCObjectCall0( obj, sel));
 
    mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, (id) &param);
    return( param.r.a);
@@ -176,7 +184,7 @@ static inline unsigned long   MulleObjCObjectGetUnsignedLong( id obj, SEL sel)
    mulle_metaabi_union_voidptr_parameter( struct { unsigned long a; })  param;
 
    if( sizeof( unsigned long) <= sizeof( uintptr_t))
-      return( (unsigned long) (uintptr_t) mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, obj));
+      return( (unsigned long) (uintptr_t) _MulleObjCObjectCall0( obj, sel));
 
    mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, (id) &param);
    return( param.r.a);
@@ -203,7 +211,7 @@ static inline long long   MulleObjCObjectGetLongLong( id obj, SEL sel)
    mulle_metaabi_union_voidptr_parameter( struct { long long a; })  param;
 
    if( sizeof( long long) <= sizeof( intptr_t))
-      return( (long long) (intptr_t) mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, obj));
+      return( (long long) (intptr_t) _MulleObjCObjectCall0( obj, sel));
 
    mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, (id) &param);
    return( param.r.a);
@@ -229,7 +237,7 @@ static inline unsigned long long   MulleObjCObjectGetUnsignedLongLong( id obj, S
    mulle_metaabi_union_voidptr_parameter( struct { unsigned long long a; })  param;
 
    if( sizeof( unsigned long long) <= sizeof( intptr_t))
-      return( (unsigned long long) (uintptr_t) mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, obj));
+      return( (unsigned long long) (uintptr_t) _MulleObjCObjectCall0( obj, sel));
 
    mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, (id) &param);
    return( param.r.a);
@@ -245,7 +253,7 @@ static inline void   MulleObjCObjectSetNSInteger( id obj, SEL sel, NSInteger val
 
 static inline NSInteger   MulleObjCObjectGetNSInteger( id obj, SEL sel)
 {
-   return( (NSInteger) mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, obj));
+   return( (NSInteger) _MulleObjCObjectCall0( obj, sel));
 }
 
 
@@ -334,10 +342,12 @@ static inline NSRange   MulleObjCObjectGetRange( id obj, SEL sel)
 
 static inline id   MulleObjCIMPCall0( IMP imp, id obj, SEL sel)
 {
+   void   *parameter[ 5];
+
    return( (id) mulle_objc_implementation_invoke( (mulle_objc_implementation_t) imp,
                                                   obj,
                                                   (mulle_objc_methodid_t) sel,
-                                                  obj));
+                                                  parameter));
 }
 
 
@@ -753,7 +763,7 @@ static inline unsigned int
 
 static inline id   MulleObjCObjectPerformSelector0( id obj, SEL sel)
 {
-   return( (id) mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, obj));
+   return( (id) _MulleObjCObjectCall0( obj, sel));
 }
 
 
@@ -819,7 +829,9 @@ static inline id   MulleObjCObjectPerformSelectorDoubleArgument4( id obj, SEL se
 
 static inline void   MulleObjCMakeObjectsPerformSelector0( id *objects, NSUInteger n, SEL sel)
 {
-   mulle_objc_objects_call( (void **) objects, (unsigned int) n, (mulle_objc_methodid_t) sel, NULL);
+   void   *parameter[ 5];
+
+   mulle_objc_objects_call( (void **) objects, (unsigned int) n, (mulle_objc_methodid_t) sel, parameter);
 }
 
 
@@ -881,7 +893,7 @@ static inline id   MulleObjCObjectPerformSelector5( id obj, SEL sel, id a, id b,
 
 static inline BOOL   MulleObjCObjectPerformSelector0ReturningBOOL( id obj, SEL sel)
 {
-   return( (BOOL) (intptr_t) mulle_objc_object_call( obj, (mulle_objc_methodid_t) sel, obj));
+   return( (BOOL) (intptr_t) _MulleObjCObjectCall0( obj, sel));
 }
 
 

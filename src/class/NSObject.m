@@ -147,7 +147,11 @@ static id   _MulleObjCInstantiatePlaceholderNew( Class infraCls)
    sel         = @selector( __initInstantiate);
    imp         = _mulle_objc_class_lookup_implementation_noforward( cls, sel);
    if( imp)
-      mulle_objc_implementation_invoke( imp, placeholder, sel, placeholder);
+   {
+      void   *parameter[ 5];
+
+      mulle_objc_implementation_invoke( imp, placeholder, sel, parameter);
+   }
 
    return( (id) placeholder);
 }

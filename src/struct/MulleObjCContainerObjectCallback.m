@@ -115,8 +115,10 @@ char *
                                              id obj,
                                              struct mulle_allocator **p_allocator)
 {
+   void   *parameter[ 5];
+
    *p_allocator = NULL;
-   return( mulle_objc_object_call( obj, @selector( UTF8String), obj));
+   return( mulle_objc_object_call( obj, @selector( UTF8String), parameter));
 }
 
 

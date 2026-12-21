@@ -153,6 +153,7 @@ static inline void   __NSPrintToBufferForDebugger( struct mulle_buffer *buffer, 
    struct _mulle_objc_class      *cls;
    struct _mulle_objc_universe   *universe;
    void                          *string;
+   void                          *parameter[ 5];
    char                          *s;
    mulle_thread_id_t             thread_id;
 
@@ -166,7 +167,7 @@ static inline void   __NSPrintToBufferForDebugger( struct mulle_buffer *buffer, 
    imp = (IMP) _mulle_objc_class_lookup_implementation_noforward_nofill( cls, @selector( debugDescription));
    if( imp)
    {
-      string = (*imp)( a, @selector( debugDescription), NULL);
+      string = (*imp)( a, @selector( debugDescription), parameter);
       if( string)
       {
          s      = _mulle_objc_universe_characters( universe, string);
@@ -178,7 +179,7 @@ static inline void   __NSPrintToBufferForDebugger( struct mulle_buffer *buffer, 
    imp = (IMP) _mulle_objc_class_lookup_implementation_noforward_nofill( cls, @selector( nonLockingUTF8String));
    if( imp)
    {
-      s = (char *) (*imp)( a, @selector( nonLockingUTF8String), NULL);
+      s = (char *) (*imp)( a, @selector( nonLockingUTF8String), parameter);
       if( s)
       {
          mulle_buffer_strcpy( buffer, s);
@@ -191,7 +192,7 @@ static inline void   __NSPrintToBufferForDebugger( struct mulle_buffer *buffer, 
    imp    = (IMP) _mulle_objc_class_lookup_implementation_noforward_nofill( cls, @selector( description));
    if( imp)
    {
-      string = (*imp)( a, @selector( description), NULL);
+      string = (*imp)( a, @selector( description), parameter);
       if( string)
       {
          aux = _mulle_objc_universe_characters( universe, string);
