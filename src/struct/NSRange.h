@@ -39,9 +39,11 @@
 #ifndef ns_range__h__
 #define ns_range__h__
 
-#import "include.h"
+// keep #include here: on MSVC/clang-cl a C translation unit treats #import
+// as a Microsoft type-library import, which is unsupported in clang
+#include "include.h"
 
-#import "MulleObjCIntegralType.h"
+#include "MulleObjCIntegralType.h"
 
 #include <assert.h>
 
