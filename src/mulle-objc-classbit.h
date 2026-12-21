@@ -36,7 +36,7 @@
 #ifndef mulle_objc_classbit__h__
 #define mulle_objc_classbit__h__
 
-#import "include.h"
+#include "include.h"
 
 
 enum

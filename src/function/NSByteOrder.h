@@ -39,7 +39,7 @@
 #ifndef ns_byteorder_h__
 #define ns_byteorder_h__
 
-#import "MulleObjCIntegralType.h"
+#include "MulleObjCIntegralType.h"
 #include <stdint.h>
 #include <mulle-c11/mulle-c11-endian.h>
 #include <mulle-c11/mulle-c11-swap.h>

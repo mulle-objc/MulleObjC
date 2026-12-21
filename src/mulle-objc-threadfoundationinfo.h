@@ -36,10 +36,10 @@
 #ifndef mulle_objc_threadfoundationinfo__h__
 #define mulle_objc_threadfoundationinfo__h__
 
-#import "include.h"
+#include "include.h"
 
-#import "mulle-objc-type.h"
-#import "MulleObjCIntegralType.h"
+#include "mulle-objc-type.h"
+#include "MulleObjCIntegralType.h"
 
 
 //

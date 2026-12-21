@@ -35,9 +35,9 @@
 #ifndef mulle_objc_atomicid_h__
 #define mulle_objc_atomicid_h__
 
-#import "include.h" // Needed for MULLE_OBJC_GLOBAL
+#include "include.h" // Needed for MULLE_OBJC_GLOBAL
 
-#import "mulle-objc-type.h"
+#include "mulle-objc-type.h"
 
 #include <mulle-thread/mulle-thread.h>
 

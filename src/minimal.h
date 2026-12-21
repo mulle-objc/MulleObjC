@@ -45,22 +45,22 @@
 // safe to be included by .c files without the need to
 // define __MULLE_TPS__ and friends.
 //
-#import "include.h"
+#include "include.h"
 
 #include <mulle-objc-runtime/minimal.h>
 
-#import "mulle-objc-enum.h"
-#import "mulle-objc-type.h"
+#include "mulle-objc-enum.h"
+#include "mulle-objc-type.h"
 
-#import "MulleObjCCompiler.h"
-#import "MulleObjCIntegralType.h"
-#import "MulleObjCHashFunctions.h"
+#include "MulleObjCCompiler.h"
+#include "MulleObjCIntegralType.h"
+#include "MulleObjCHashFunctions.h"
 //#include "MulleObjCUniverse.h"
 
-#import "NSByteOrder.h"
-#import "NSRange.h"
-#import "NSZone.h"
-#import "MulleObjCContainerObjectCallback.h"
-#import "MulleObjCVersion.h"
+#include "NSByteOrder.h"
+#include "NSRange.h"
+#include "NSZone.h"
+#include "MulleObjCContainerObjectCallback.h"
+#include "MulleObjCVersion.h"
 
 #endif /* mulle_objc_root_h */

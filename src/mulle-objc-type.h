@@ -45,7 +45,7 @@
  * create a universe. It should keep the namespace as free as possible from
  * dependencies.
  */
-#import "include.h"
+#include "include.h"
 
 #include <mulle-objc-runtime/minimal.h>
 
