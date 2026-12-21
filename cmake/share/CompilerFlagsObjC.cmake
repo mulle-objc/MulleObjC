@@ -17,6 +17,15 @@ if( NOT __COMPILER_FLAGS_OBJC_CMAKE__)
    set( CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${OTHER_OBJC_FLAGS} ${UNWANTED_OBJC_WARNINGS}")
    set( CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${OTHER_OBJC_FLAGS} ${UNWANTED_OBJC_WARNINGS}")
 
+   #
+   # The clang-cl driver disables Objective-C exceptions by default, unlike
+   # the mulle-clang GNU driver. MulleFoundation uses @try/@catch.
+   #
+   if( MSVC AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+      set( CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Xclang -fobjc-exceptions")
+      set( CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Xclang -fobjc-exceptions")
+   endif()
+
    string( TOUPPER "${CMAKE_BUILD_TYPE}" TMP_CONFIGURATION_NAME)
    if( TMP_CONFIGURATION_NAME STREQUAL "DEBUG")
       if( MULLE_OBJC AND NOT OBJC_TAO_DEBUG_DISABLED)
